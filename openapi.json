@@ -9066,6 +9066,8 @@
                     "estimatedTimeTooLong",
                     "missingPrivateKey",
                     "noMemoPriceProtection",
+                    "memoAffiliateDropped",
+                    "thorchainCreditMarkerDoesNotFit",
                     "nodeMethodNotFound",
                     "nodeRpcNotFound",
                     "thirdPartyProviderNotFound",
