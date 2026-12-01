@@ -8974,6 +8974,7 @@
                     "failedToLinkRecoveryAccount",
                     "noProviderDetailsFound",
                     "noTokenListsFound",
+                    "catalogueRegistryFlagsUnavailable",
                     "tokenNotFound",
                     "tokenPriceNotFound",
                     "tokenPriceUnavailable",
