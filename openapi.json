@@ -9120,6 +9120,7 @@
                     "swapkitTokenDenylisted",
                     "swapkitTokenFieldNotEdited",
                     "swapkitTokenAlreadyBlocked",
+                    "swapkitTokenAlreadyRoutable",
                     "swapkitTokenNotBlocked",
                     "swapkitTokenNotBlockable",
                     "swapkitTokenDiscoveryFailed",
