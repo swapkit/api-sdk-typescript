@@ -2347,7 +2347,7 @@ export type GetGasPricesData = {
         /**
          * Chain id, if omitted return gas for all chains with gas support
          */
-        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
+        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
         /**
          * Time frame to get gas history
          */
@@ -2372,7 +2372,7 @@ export type GetGasHistoryData = {
         /**
          * Chain id, if omitted return gas for all chains with gas support
          */
-        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
+        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
         /**
          * Time frame to get gas history
          */
