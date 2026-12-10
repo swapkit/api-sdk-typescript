@@ -9474,6 +9474,7 @@
                     "rawImportProgressFailed",
                     "rawImportInvalidCursor",
                     "rawImportThrottled",
+                    "rawImportCoverageExhausted",
                     "feeFixtureRunFailed",
                     "candidateTokenNotFound",
                     "candidateTokenIdentifierUnavailable",
