@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './http';
 import { client } from './client';
-import type { BroadcastTransactionData, BroadcastTransactionErrors, BroadcastTransactionResponses, CreateBrokerChannelData, CreateBrokerChannelResponses, ExecuteSwapData, ExecuteSwapErrors, ExecuteSwapResponses, GetCachedPriceData, GetCachedPriceResponses, GetGasHistoryData, GetGasHistoryResponses, GetGasPricesData, GetGasPricesResponses, GetProvidersData, GetProvidersErrors, GetProvidersResponses, GetQuoteData, GetQuoteErrors, GetQuoteResponses, GetSwapFromAssetsData, GetSwapFromAssetsErrors, GetSwapFromAssetsResponses, GetSwapToAssetsData, GetSwapToAssetsErrors, GetSwapToAssetsResponses, GetTokensData, GetTokensErrors, GetTokensResponses, SearchTokensData, SearchTokensErrors, SearchTokensResponses, TrackTransactionData, TrackTransactionErrors, TrackTransactionResponses } from './types';
+import type { CreateBrokerChannelData, CreateBrokerChannelResponses, ExecuteSwapData, ExecuteSwapErrors, ExecuteSwapResponses, GetCachedPriceData, GetCachedPriceResponses, GetGasHistoryData, GetGasHistoryResponses, GetGasPricesData, GetGasPricesResponses, GetProvidersData, GetProvidersErrors, GetProvidersResponses, GetQuoteData, GetQuoteErrors, GetQuoteResponses, GetSwapFromAssetsData, GetSwapFromAssetsErrors, GetSwapFromAssetsResponses, GetSwapToAssetsData, GetSwapToAssetsErrors, GetSwapToAssetsResponses, GetTokensData, GetTokensErrors, GetTokensResponses, SearchTokensData, SearchTokensErrors, SearchTokensResponses, TrackTransactionData, TrackTransactionErrors, TrackTransactionResponses } from './types';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -113,18 +113,5 @@ export const executeSwap = <ThrowOnError extends boolean = false>(options: Optio
     headers: {
         'Content-Type': 'application/json',
         ...options.headers
-    }
-});
-
-/**
- * Broadcasts signed transactions through SwapKit's own nodes. Send one `{ chainId, tx }` to get `{ chainId, txHash }` back, with a 400 `broadcastRejected` carrying the node's reason when it refuses the transaction. Send an array to broadcast several in order: the response is always 200 with one entry per transaction, and the first failure stops the batch, marking the rest `skipped`.
- */
-export const broadcastTransaction = <ThrowOnError extends boolean = false>(options?: Options<BroadcastTransactionData, ThrowOnError>): RequestResult<BroadcastTransactionResponses, BroadcastTransactionErrors, ThrowOnError> => (options?.client ?? client).post<BroadcastTransactionResponses, BroadcastTransactionErrors, ThrowOnError>({
-    security: [{ name: 'x-api-key', type: 'apiKey' }],
-    url: '/v3/broadcast',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers
     }
 });

@@ -1947,43 +1947,6 @@ export type ExecuteSwapResponse = {
     }>;
 };
 
-/**
- * One transaction, or an array broadcast in order. In an array the first failure stops the batch: later transactions are reported as `skipped`, since they usually depend on it (an approval before its swap, a spend of its change).
- */
-export type BroadcastTransactionRequest = {
-    /**
-     * Chain to broadcast on, e.g. `pearl`, `bitcoin`, `1`
-     */
-    chainId: '36900' | 'aleo' | 'aptos' | '42161' | '5042' | '1313161554' | '43114' | '8453' | '80094' | '56' | 'bitcoin' | 'bitcoincash' | '3637' | 'cardano' | 'chainflip' | '1116' | '21000000' | 'cosmoshub-4' | '25' | 'dash' | 'dogecoin' | '1' | '100' | 'harbor-1' | '999' | 'hype' | 'kaiyo-1' | 'litecoin' | '59144' | 'mayachain-mainnet-v1' | '4326' | '143' | 'near' | 'noble-1' | '10' | '9745' | 'pearl' | 'polkadot' | '137' | 'quantus' | 'radix-mainnet' | 'ripple' | '4663' | 'solana' | '146' | 'spark' | 'stellar' | '0x534e5f4d41494e' | 'sui' | 'thorchain-1' | 'ton' | '728126428' | '130' | '196' | 'zcash';
-    /**
-     * Signed, serialized transaction as hex: the raw transaction for UTXO chains, the RLP-encoded signed transaction for EVM chains. A `0x` prefix is optional.
-     */
-    tx: string;
-} | Array<{
-    /**
-     * Chain to broadcast on, e.g. `pearl`, `bitcoin`, `1`
-     */
-    chainId: '36900' | 'aleo' | 'aptos' | '42161' | '5042' | '1313161554' | '43114' | '8453' | '80094' | '56' | 'bitcoin' | 'bitcoincash' | '3637' | 'cardano' | 'chainflip' | '1116' | '21000000' | 'cosmoshub-4' | '25' | 'dash' | 'dogecoin' | '1' | '100' | 'harbor-1' | '999' | 'hype' | 'kaiyo-1' | 'litecoin' | '59144' | 'mayachain-mainnet-v1' | '4326' | '143' | 'near' | 'noble-1' | '10' | '9745' | 'pearl' | 'polkadot' | '137' | 'quantus' | 'radix-mainnet' | 'ripple' | '4663' | 'solana' | '146' | 'spark' | 'stellar' | '0x534e5f4d41494e' | 'sui' | 'thorchain-1' | 'ton' | '728126428' | '130' | '196' | 'zcash';
-    /**
-     * Signed, serialized transaction as hex: the raw transaction for UTXO chains, the RLP-encoded signed transaction for EVM chains. A `0x` prefix is optional.
-     */
-    tx: string;
-}>;
-
-export type BroadcastTransactionResponse = {
-    chainId: '36900' | 'aleo' | 'aptos' | '42161' | '5042' | '1313161554' | '43114' | '8453' | '80094' | '56' | 'bitcoin' | 'bitcoincash' | '3637' | 'cardano' | 'chainflip' | '1116' | '21000000' | 'cosmoshub-4' | '25' | 'dash' | 'dogecoin' | '1' | '100' | 'harbor-1' | '999' | 'hype' | 'kaiyo-1' | 'litecoin' | '59144' | 'mayachain-mainnet-v1' | '4326' | '143' | 'near' | 'noble-1' | '10' | '9745' | 'pearl' | 'polkadot' | '137' | 'quantus' | 'radix-mainnet' | 'ripple' | '4663' | 'solana' | '146' | 'spark' | 'stellar' | '0x534e5f4d41494e' | 'sui' | 'thorchain-1' | 'ton' | '728126428' | '130' | '196' | 'zcash';
-    txHash: string;
-} | Array<{
-    chainId: '36900' | 'aleo' | 'aptos' | '42161' | '5042' | '1313161554' | '43114' | '8453' | '80094' | '56' | 'bitcoin' | 'bitcoincash' | '3637' | 'cardano' | 'chainflip' | '1116' | '21000000' | 'cosmoshub-4' | '25' | 'dash' | 'dogecoin' | '1' | '100' | 'harbor-1' | '999' | 'hype' | 'kaiyo-1' | 'litecoin' | '59144' | 'mayachain-mainnet-v1' | '4326' | '143' | 'near' | 'noble-1' | '10' | '9745' | 'pearl' | 'polkadot' | '137' | 'quantus' | 'radix-mainnet' | 'ripple' | '4663' | 'solana' | '146' | 'spark' | 'stellar' | '0x534e5f4d41494e' | 'sui' | 'thorchain-1' | 'ton' | '728126428' | '130' | '196' | 'zcash';
-    status: 'broadcast' | 'failed' | 'skipped';
-    txHash?: string;
-    error?: {
-        message: string;
-        error: string;
-        data?: unknown;
-    };
-}>;
-
 export type GetProvidersData = {
     body?: never;
     path?: never;
@@ -2758,43 +2721,3 @@ export type ExecuteSwapResponses = {
 };
 
 export type ExecuteSwapResponse2 = ExecuteSwapResponses[keyof ExecuteSwapResponses];
-
-export type BroadcastTransactionData = {
-    /**
-     * One transaction, or an array broadcast in order. In an array the first failure stops the batch: later transactions are reported as `skipped`, since they usually depend on it (an approval before its swap, a spend of its change).
-     */
-    body?: BroadcastTransactionRequest;
-    path?: never;
-    query?: never;
-    url: '/v3/broadcast';
-};
-
-export type BroadcastTransactionErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        message: string;
-        error: string;
-        data?: unknown;
-    };
-    /**
-     * Default Response
-     */
-    502: {
-        message: string;
-        error: string;
-        data?: unknown;
-    };
-};
-
-export type BroadcastTransactionError = BroadcastTransactionErrors[keyof BroadcastTransactionErrors];
-
-export type BroadcastTransactionResponses = {
-    /**
-     * Default Response
-     */
-    200: BroadcastTransactionResponse;
-};
-
-export type BroadcastTransactionResponse2 = BroadcastTransactionResponses[keyof BroadcastTransactionResponses];

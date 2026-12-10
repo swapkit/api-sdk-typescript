@@ -14,7 +14,6 @@ export * from "./sdk";
 // ---------------------------------------------------------------------------
 
 import {
-  broadcastTransaction,
   createBrokerChannel,
   executeSwap,
   getCachedPrice,
@@ -37,7 +36,6 @@ export class SwapKitService {
   static getSwapFrom = getSwapFromAssets;
   static getQuote = getQuote;
   static getSwap = executeSwap;
-  static broadcastTransaction = broadcastTransaction;
   static trackTransaction = trackTransaction;
   static getGasPrices = getGasPrices;
   static getGasHistory = getGasHistory;
