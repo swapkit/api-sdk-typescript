@@ -305,9 +305,44 @@ export type TrackTransactionResponse = {
                 count?: number;
                 interval?: number;
                 subSwapsMap?: Array<number>;
+                display?: {
+                    /**
+                     * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                     */
+                    swappedAmount: string;
+                    /**
+                     * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                     */
+                    remainingAmount: string;
+                    /**
+                     * Output received so far, in the swap leg's toAsset units (decimal string)
+                     */
+                    receivedAmount: string;
+                    /**
+                     * Share of the swappable volume already swapped, 0-100, two decimals
+                     */
+                    percentComplete: number;
+                    /**
+                     * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                     */
+                    averageRate?: string;
+                };
             };
             depositChannelId?: string;
             depositAddress?: string;
+        };
+        /**
+         * General display values for a pending transaction, any provider
+         */
+        display?: {
+            /**
+             * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+             */
+            timeRemaining?: string;
+            /**
+             * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+             */
+            estimatedCompletionAt?: number;
         };
     };
     meta?: {
@@ -420,9 +455,44 @@ export type TrackTransactionResponse = {
                     count?: number;
                     interval?: number;
                     subSwapsMap?: Array<number>;
+                    display?: {
+                        /**
+                         * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                         */
+                        swappedAmount: string;
+                        /**
+                         * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                         */
+                        remainingAmount: string;
+                        /**
+                         * Output received so far, in the swap leg's toAsset units (decimal string)
+                         */
+                        receivedAmount: string;
+                        /**
+                         * Share of the swappable volume already swapped, 0-100, two decimals
+                         */
+                        percentComplete: number;
+                        /**
+                         * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                         */
+                        averageRate?: string;
+                    };
                 };
                 depositChannelId?: string;
                 depositAddress?: string;
+            };
+            /**
+             * General display values for a pending transaction, any provider
+             */
+            display?: {
+                /**
+                 * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                 */
+                timeRemaining?: string;
+                /**
+                 * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                 */
+                estimatedCompletionAt?: number;
             };
         };
         meta?: {
@@ -567,9 +637,44 @@ export type TrackLedgerSwapResponse = {
                     count?: number;
                     interval?: number;
                     subSwapsMap?: Array<number>;
+                    display?: {
+                        /**
+                         * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                         */
+                        swappedAmount: string;
+                        /**
+                         * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                         */
+                        remainingAmount: string;
+                        /**
+                         * Output received so far, in the swap leg's toAsset units (decimal string)
+                         */
+                        receivedAmount: string;
+                        /**
+                         * Share of the swappable volume already swapped, 0-100, two decimals
+                         */
+                        percentComplete: number;
+                        /**
+                         * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                         */
+                        averageRate?: string;
+                    };
                 };
                 depositChannelId?: string;
                 depositAddress?: string;
+            };
+            /**
+             * General display values for a pending transaction, any provider
+             */
+            display?: {
+                /**
+                 * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                 */
+                timeRemaining?: string;
+                /**
+                 * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                 */
+                estimatedCompletionAt?: number;
             };
         };
         meta?: {
@@ -682,9 +787,44 @@ export type TrackLedgerSwapResponse = {
                         count?: number;
                         interval?: number;
                         subSwapsMap?: Array<number>;
+                        display?: {
+                            /**
+                             * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                             */
+                            swappedAmount: string;
+                            /**
+                             * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                             */
+                            remainingAmount: string;
+                            /**
+                             * Output received so far, in the swap leg's toAsset units (decimal string)
+                             */
+                            receivedAmount: string;
+                            /**
+                             * Share of the swappable volume already swapped, 0-100, two decimals
+                             */
+                            percentComplete: number;
+                            /**
+                             * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                             */
+                            averageRate?: string;
+                        };
                     };
                     depositChannelId?: string;
                     depositAddress?: string;
+                };
+                /**
+                 * General display values for a pending transaction, any provider
+                 */
+                display?: {
+                    /**
+                     * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                     */
+                    timeRemaining?: string;
+                    /**
+                     * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                     */
+                    estimatedCompletionAt?: number;
                 };
             };
             meta?: {
@@ -2197,9 +2337,44 @@ export type TrackTransactionResponses = {
                     count?: number;
                     interval?: number;
                     subSwapsMap?: Array<number>;
+                    display?: {
+                        /**
+                         * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                         */
+                        swappedAmount: string;
+                        /**
+                         * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                         */
+                        remainingAmount: string;
+                        /**
+                         * Output received so far, in the swap leg's toAsset units (decimal string)
+                         */
+                        receivedAmount: string;
+                        /**
+                         * Share of the swappable volume already swapped, 0-100, two decimals
+                         */
+                        percentComplete: number;
+                        /**
+                         * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                         */
+                        averageRate?: string;
+                    };
                 };
                 depositChannelId?: string;
                 depositAddress?: string;
+            };
+            /**
+             * General display values for a pending transaction, any provider
+             */
+            display?: {
+                /**
+                 * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                 */
+                timeRemaining?: string;
+                /**
+                 * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                 */
+                estimatedCompletionAt?: number;
             };
         };
         meta?: {
@@ -2312,9 +2487,44 @@ export type TrackTransactionResponses = {
                         count?: number;
                         interval?: number;
                         subSwapsMap?: Array<number>;
+                        display?: {
+                            /**
+                             * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                             */
+                            swappedAmount: string;
+                            /**
+                             * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                             */
+                            remainingAmount: string;
+                            /**
+                             * Output received so far, in the swap leg's toAsset units (decimal string)
+                             */
+                            receivedAmount: string;
+                            /**
+                             * Share of the swappable volume already swapped, 0-100, two decimals
+                             */
+                            percentComplete: number;
+                            /**
+                             * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                             */
+                            averageRate?: string;
+                        };
                     };
                     depositChannelId?: string;
                     depositAddress?: string;
+                };
+                /**
+                 * General display values for a pending transaction, any provider
+                 */
+                display?: {
+                    /**
+                     * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                     */
+                    timeRemaining?: string;
+                    /**
+                     * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                     */
+                    estimatedCompletionAt?: number;
                 };
             };
             meta?: {
