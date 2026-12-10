@@ -305,9 +305,44 @@ export type TrackTransactionResponse = {
                 count?: number;
                 interval?: number;
                 subSwapsMap?: Array<number>;
+                display?: {
+                    /**
+                     * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                     */
+                    swappedAmount: string;
+                    /**
+                     * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                     */
+                    remainingAmount: string;
+                    /**
+                     * Output received so far, in the swap leg's toAsset units (decimal string)
+                     */
+                    receivedAmount: string;
+                    /**
+                     * Share of the swappable volume already swapped, 0-100, two decimals
+                     */
+                    percentComplete: number;
+                    /**
+                     * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                     */
+                    averageRate?: string;
+                };
             };
             depositChannelId?: string;
             depositAddress?: string;
+        };
+        /**
+         * General display values for a pending transaction, any provider
+         */
+        display?: {
+            /**
+             * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+             */
+            timeRemaining?: string;
+            /**
+             * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+             */
+            estimatedCompletionAt?: number;
         };
     };
     meta?: {
@@ -420,9 +455,44 @@ export type TrackTransactionResponse = {
                     count?: number;
                     interval?: number;
                     subSwapsMap?: Array<number>;
+                    display?: {
+                        /**
+                         * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                         */
+                        swappedAmount: string;
+                        /**
+                         * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                         */
+                        remainingAmount: string;
+                        /**
+                         * Output received so far, in the swap leg's toAsset units (decimal string)
+                         */
+                        receivedAmount: string;
+                        /**
+                         * Share of the swappable volume already swapped, 0-100, two decimals
+                         */
+                        percentComplete: number;
+                        /**
+                         * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                         */
+                        averageRate?: string;
+                    };
                 };
                 depositChannelId?: string;
                 depositAddress?: string;
+            };
+            /**
+             * General display values for a pending transaction, any provider
+             */
+            display?: {
+                /**
+                 * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                 */
+                timeRemaining?: string;
+                /**
+                 * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                 */
+                estimatedCompletionAt?: number;
             };
         };
         meta?: {
@@ -567,9 +637,44 @@ export type TrackLedgerSwapResponse = {
                     count?: number;
                     interval?: number;
                     subSwapsMap?: Array<number>;
+                    display?: {
+                        /**
+                         * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                         */
+                        swappedAmount: string;
+                        /**
+                         * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                         */
+                        remainingAmount: string;
+                        /**
+                         * Output received so far, in the swap leg's toAsset units (decimal string)
+                         */
+                        receivedAmount: string;
+                        /**
+                         * Share of the swappable volume already swapped, 0-100, two decimals
+                         */
+                        percentComplete: number;
+                        /**
+                         * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                         */
+                        averageRate?: string;
+                    };
                 };
                 depositChannelId?: string;
                 depositAddress?: string;
+            };
+            /**
+             * General display values for a pending transaction, any provider
+             */
+            display?: {
+                /**
+                 * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                 */
+                timeRemaining?: string;
+                /**
+                 * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                 */
+                estimatedCompletionAt?: number;
             };
         };
         meta?: {
@@ -682,9 +787,44 @@ export type TrackLedgerSwapResponse = {
                         count?: number;
                         interval?: number;
                         subSwapsMap?: Array<number>;
+                        display?: {
+                            /**
+                             * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                             */
+                            swappedAmount: string;
+                            /**
+                             * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                             */
+                            remainingAmount: string;
+                            /**
+                             * Output received so far, in the swap leg's toAsset units (decimal string)
+                             */
+                            receivedAmount: string;
+                            /**
+                             * Share of the swappable volume already swapped, 0-100, two decimals
+                             */
+                            percentComplete: number;
+                            /**
+                             * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                             */
+                            averageRate?: string;
+                        };
                     };
                     depositChannelId?: string;
                     depositAddress?: string;
+                };
+                /**
+                 * General display values for a pending transaction, any provider
+                 */
+                display?: {
+                    /**
+                     * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                     */
+                    timeRemaining?: string;
+                    /**
+                     * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                     */
+                    estimatedCompletionAt?: number;
                 };
             };
             meta?: {
@@ -1132,7 +1272,7 @@ export type GetQuoteResponse = {
     error?: string;
     providerErrors?: Array<{
         provider?: 'CHAINFLIP' | 'CHAINFLIP_STREAMING' | 'MAYACHAIN' | 'MAYACHAIN_STREAMING' | 'ONEINCH' | 'PANCAKESWAP' | 'SUSHISWAP_V2' | 'THORCHAIN' | 'THORCHAIN_STREAMING' | 'TRADERJOE_V2' | 'UNISWAP_V2' | 'UNISWAP_V3' | 'JUPITER' | 'OKX' | 'NEAR' | 'GARDEN' | 'HARBOR' | 'FLASHNET' | 'MAYAN' | 'RELAY' | 'PACTSWAP' | 'PANGOLIN_V1' | 'CAVIAR_V1' | 'OPENOCEAN_V2' | 'OCISWAP_V1' | 'CAMELOT_V3';
-        errorCode?: 'noRpcFallbacks' | 'requestTimeout' | 'invalidApiVersion' | 'isSanctionedAddress' | 'unknownError' | 'collectorEgressForbidden' | 'collectorUpstreamHttpError' | 'collectorUpstreamTransient' | 'collectorRetriesExhausted' | 'collectorUnreachable' | 'mergeScriptResultMissing' | 'mergeTargetFailed' | 'internalServerError' | 'upstreamDependencyFailed' | 'chainflipSwapNotFound' | 'test_error' | 'blockHeaderNotFound' | 'blockHashNotFoundAtHeight' | 'blackListAsset' | 'txHashMissing' | 'invalidAsset' | 'assetDecimalsUnknown' | 'currentBlockHeaderNotFound' | 'failedToRetrieveBalance' | 'failedToRetrieveBlock' | 'failedToRetrieveFees' | 'notImplementedBCH' | 'notImplementedDoge' | 'noPoolsFound' | 'noVaultsFound' | 'noTxFound' | 'multipleCosmosMessages' | 'heightOrHashNotProvided' | 'priceTooVolatile' | 'unknownDenom' | 'invalidBlockHeight' | 'timestampExtrinsicNoArgumentsForBlock' | 'timestampExtrinsicNoTimestampForBlock' | 'noTimestampExtrinsicForHash' | 'timestampExtrinsicNoArgumentsForHash' | 'txMemoUndefined' | 'txMemoIncorrect' | 'txTypeNotFound' | 'txNoMessage' | 'txNotFound' | 'txReceiptNotFound' | 'txParsingError' | 'txLogsParsingError' | 'txFailed' | 'jobDataParsingError' | 'dataformRunFailed' | 'dataformAssertionFailed' | 'blockNotFound' | 'balanceNotFound' | 'blockbookCallFailed' | 'previousTxEntryInvalid' | 'configError' | 'unsafeTestDatabase' | 'synthSwapDisallowed' | 'noQuoteResponse' | 'invalidProviderResponse' | 'noPoolAssetsFound' | 'noThorchainPools' | 'noMayachainPools' | 'noThorchainNetworkInfo' | 'invalidAffiliateFee' | 'invalidBuyAssetAddress' | 'invalidSellAssetAddress' | 'invalidSourceAddress' | 'invalidSourceAddressList' | 'invalidRefundAddress' | 'invalidDestinationAddress' | 'invalidParam' | 'xrpAddressRequiresTag' | 'invalidChainId' | 'invalidChain' | 'unsupportedChainId' | 'unsupportedEVMChainId' | 'unsupportedMethod' | 'unsupportedProvider' | 'refundAddressUnsupportedByRoute' | 'refundAddressTooLongForSellChain' | 'unsupportedProgram' | 'unsupportedEvent' | 'invalidParamsForMethod' | 'noWhitelistTokens' | 'failedFetchGasPrice' | 'chainflipBrokerApiUnavailable' | 'failedToBuildVaultSwapTransaction' | 'failedToOpenBtcPrivateChannel' | 'failedToCloseBtcPrivateChannel' | 'affiliateNotRegistered' | 'failedToCreateDepositChannel' | 'failedToRegisterAccount' | 'failedToRegisterAffiliate' | 'failedToWithdrawAffiliate' | 'failedToDeregisterAffiliate' | 'affiliateHasUnclaimedBalance' | 'affiliateRecentlyActive' | 'chainflipRecoveryAccountNotConfigured' | 'chainflipRecoveryAccountInvalid' | 'chainflipRecoveryAccountConfirmationMismatch' | 'chainflipRecoveryAccountAlreadyLinked' | 'chainflipRecoveryAccountNotLiquidityProvider' | 'failedToLinkRecoveryAccount' | 'noProviderDetailsFound' | 'noTokenListsFound' | 'catalogueRegistryFlagsUnavailable' | 'tokenNotFound' | 'tokenPriceNotFound' | 'tokenPriceUnavailable' | 'tokenPriceFailedToUpdate' | 'legsArrayIsEmpty' | 'failedToFetchQuoteForLeg' | 'noBlockHeaderFound' | 'failedToSimulateSwap' | 'swapHalted' | 'memoTooLongForSourceChain' | 'addressScreeningFailed' | 'missingScreeningConfig' | 'insufficientLiquidity' | 'noSaversFound' | 'noInbounDataFound' | 'noInboundAddressesFound' | 'noTargetAddress' | 'noInboundAddressFoundForChain' | 'noLastBlocksFound' | 'noVersionFound' | 'noConstantsFound' | 'noMimirsFound' | 'noRoutesFound' | 'geoRestrictedToken' | 'quoteNotFound' | 'providerResponseFormError' | 'ledgerWrongPayload' | 'failedToFetchTx' | 'failedBuildTransactionDetails' | 'failedToCreateRouteMetadata' | 'txBuildingTimeout' | 'noLegsForRoute' | 'insufficientBalance' | 'utxoSelectionRefused' | 'utxoFeeHeadroomInsufficient' | 'utxoBalanceBelowAmount' | 'insufficientAllowance' | 'insufficientGas' | 'unableToBuildTransaction' | 'unableToDecodeTransaction' | 'noRouterAddressFound' | 'noAggregatorAddressFound' | 'noContractInstanceFound' | 'noContractAddressFound' | 'invalidAffiliate' | 'invalidAffiliateName' | 'thornameNotFound' | 'thornameAffiliate' | 'No provider found' | 'providerStatusesUnavailable' | 'providerAssetNotFound' | 'No Record found' | 'Slippage too low' | 'tradingHalted' | 'mayanameNotFound' | 'noWrappedGasAsset' | 'aggregatorAddressNotFound' | 'routerAddressNotFound' | 'dummyAddressNotFound' | 'trackerError' | 'providerUnavailable' | 'thorchainPoolUnavailable' | 'noTradingPairs' | 'missingState' | 'ledgerSwapNotFound' | 'ledgerSwapNotReadyForTracking' | 'ledgerInvalidParsingMode' | 'ledgerWebhookNotifyFailed' | 'errorEstimatingGas' | 'apiKeyInvalid' | 'apiKeyFailedToUpdate' | 'apiKeyUpdateConflict' | 'apiKeySignatureExists' | 'apiKeyWebhookSignatureExists' | 'apiKeySignatureKeyTypeMismatch' | 'apiKeyExpired' | 'unauthorized' | 'actorAssertionInvalid' | 'actorAssertionRequired' | 'actorForbidden' | 'apiKeyVersionRequired' | 'adminOperationNotPermitted' | 'failedToCreateMemo' | 'invalidAddressForChain' | 'invalidAddress' | 'riskyAddress' | 'noRoutesToProcess' | 'sellAssetAmountTooSmall' | 'sellAssetAmountTooLarge' | 'estimatedTimeTooLong' | 'missingPrivateKey' | 'noMemoPriceProtection' | 'memoAffiliateDropped' | 'thorchainCreditMarkerDoesNotFit' | 'nodeMethodNotFound' | 'nodeRpcNotFound' | 'thirdPartyProviderNotFound' | 'quoteUnavailable' | 'targetInstructionNotFound' | 'referrerExist' | 'referrerNotFound' | 'invalidReferrer' | 'quoteLogicError' | 'missingDecimal' | 'noGasInfoInDB' | 'quoteError' | 'valueOverflow' | 'missingChainflipMeta' | 'contractAndMethodRequired' | 'tokenImageError' | 'fileNotFound' | 'fileFormatError' | 'ipError' | 'failedToSaveLedgerSwap' | 'missingValue' | 'missingDBQueryParam' | 'unableEstimateTxTime' | 'affiliateStatsMissingDate' | 'affiliateStatsMissingNextFilter' | 'affiliateStatsNoActions' | 'unsupportedNotificationEvent' | 'unsupportedNotificationChannel' | 'invalidWebhookUrl' | 'webhookDeliveryFailed' | 'serverStateNotFound' | 'apiRequestFailed' | 'apiRateLimit' | 'invalidActionStep' | 'providerIsRequired' | 'rateLimitExceeded' | 'depositChannelNotFound' | 'auditLogInsertFailed' | 'affiliateNameHistoryInsertFailed' | 'invalidRouteId' | 'invalidQuoteId' | 'invalidRoute' | 'destinationTrustlineRequired' | 'stellarHorizonUnavailable' | 'quoteExpired' | 'swapQuoteNotFound' | 'swapRouteNotFound' | 'swapTransactionFailed' | 'swapChainflipMetaMissing' | 'swapChainflipChannelFailed' | 'swapTransferTxFailed' | 'chainflipVaultSwapNotSupported' | 'chainflipVaultSwapEncodingFailed' | 'chainflipVaultSwapInvalidChain' | 'chainflipVaultSwapBitcoinCCMNotSupported' | 'chainflipVaultSwapTransactionBuildFailed' | 'zcashInvalidAddress' | 'zcashInsufficientUTXOs' | 'zcashUTXOSelectionFailed' | 'zcashTransactionBuildFailed' | 'zcashShieldedRefundMissing' | 'zcashMemoTooLong' | 'litecoinMwebAddressUnsupported' | 'zcashUnifiedAddressUnsupported' | 'zcashUnifiedReceiverUnsupported' | 'zcashShieldedMemoUnavailable' | 'zcashTransactionFormatRetired' | 'zcashNetworkUpgradeImminent' | 'invalidTokenProgram' | 'solanaOutputBelowRentExemptMinimum' | 'solanaTokenProgramUnavailable' | 'invalidRequest' | 'pubsubEventNotRegistered' | 'pubsubTopicNotFound' | 'pubsubEnvelopeParsingError' | 'invalidSpender' | 'outputAmountDeviationTooHigh' | 'inputAmountDeviationTooHigh' | 'outputBelowPublishedFloor' | 'swapSizeExceeded' | 'v2EndpointNotAllowed' | 'externalServiceFailed' | 'tenantEncryptKeyNotFound' | 'tenantKeyPairEncryptionError' | 'slip24AmountOverflow' | 'slip24InvalidSignature' | 'slip24DigestComputationFailed' | 'slip24RefundUnverifiable' | 'invalidTxHashFormat' | 'affiliateNotFound' | 'affiliateQuickSetupRunNotFound' | 'affiliateQuickSetupRunInProgress' | 'affiliateQuickSetupRunInsertFailed' | 'affiliatePayoutChangeNotFound' | 'affiliatePayoutChangeNotPending' | 'affiliateConfigInvalid' | 'nearAffiliateProviderAssetNotFound' | 'nearAffiliateDepositAddressFailed' | 'nearAffiliateDepositAddressUnknown' | 'nearAffiliateNameMismatch' | 'nearAffiliateDepositAddressClaimed' | 'nearAffiliateSaveFailed' | 'nearAffiliateNotRegistered' | 'flashnetAffiliateRegistrationFailed' | 'flashnetAffiliateClaimFailed' | 'flashnetAffiliateNotFound' | 'pactswapAffiliateRegistrationFailed' | 'pactswapAffiliateNotFound' | 'limitOrderUnsupportedChain' | 'limitOrderQuoteNotFound' | 'limitOrderRouteNotFound' | 'limitOrderNotFound' | 'limitOrderInvalidState' | 'limitOrderInvalidCursor' | 'limitOrderBuildFailed' | 'limitOrderSubmissionFailed' | 'limitOrderCancelFailed' | 'limitOrderCancelSignatureInvalid' | 'limitOrderExpirationOutOfBounds' | 'limitOrderUnsupportedFillFlags' | 'limitOrderAmountAmbiguous' | 'limitOrderChainMismatch' | 'limitOrderUnsupportedPair' | 'limitOrderProviderUnsupported' | 'limitOrderActionUnavailable' | 'limitOrderProviderError' | 'limitOrderMakerBlacklisted' | 'limitOrderInsufficientAllowance' | 'limitOrderMaxOrdersExceeded' | 'limitOrderRejected' | 'tokenAdmissionEvaluationFailed' | 'tokenAdmissionAnalysisSaveFailed' | 'tokenAdmissionVerdictWriteFailed' | 'tokenAdmissionRecordFailed' | 'tokenAdmissionSpendUnreadable' | 'rawImportFetchFailed' | 'rawImportOpenSetFailed' | 'rawImportLookupFailed' | 'rawImportLookupAmbiguous' | 'rawImportMapFailed' | 'rawImportPublishFailed' | 'rawImportChangeStoreFailed' | 'rawImportProviderUnsupported' | 'rawImportProgressFailed' | 'rawImportInvalidCursor' | 'rawImportThrottled' | 'feeFixtureRunFailed' | 'candidateTokenNotFound' | 'candidateTokenIdentifierUnavailable' | 'candidateTokenInvalidTransition' | 'candidateTokenReviewNotAcknowledged' | 'candidateTokenExtensionUnavailable' | 'swapkitTokenNotFound' | 'swapkitTokenAlreadyExists' | 'swapkitTokenDecimalsMismatch' | 'swapkitTokenImplausibleDecimals' | 'swapkitTokenDenylisted' | 'swapkitTokenFieldNotEdited' | 'swapkitTokenAlreadyBlocked' | 'swapkitTokenAlreadyRoutable' | 'swapkitTokenNotBlocked' | 'swapkitTokenNotBlockable' | 'swapkitTokenDiscoveryFailed' | 'swapkitTokenDataDiscarded' | 'swapkitTokenAdmissionDecimalsMismatch';
+        errorCode?: 'noRpcFallbacks' | 'requestTimeout' | 'invalidApiVersion' | 'isSanctionedAddress' | 'unknownError' | 'collectorEgressForbidden' | 'collectorUpstreamHttpError' | 'collectorUpstreamTransient' | 'collectorRetriesExhausted' | 'collectorUnreachable' | 'mergeScriptResultMissing' | 'mergeTargetFailed' | 'internalServerError' | 'upstreamDependencyFailed' | 'chainflipSwapNotFound' | 'test_error' | 'blockHeaderNotFound' | 'blockHashNotFoundAtHeight' | 'blackListAsset' | 'txHashMissing' | 'invalidAsset' | 'assetDecimalsUnknown' | 'currentBlockHeaderNotFound' | 'failedToRetrieveBalance' | 'failedToRetrieveBlock' | 'failedToRetrieveFees' | 'notImplementedBCH' | 'notImplementedDoge' | 'noPoolsFound' | 'noVaultsFound' | 'noTxFound' | 'multipleCosmosMessages' | 'heightOrHashNotProvided' | 'priceTooVolatile' | 'unknownDenom' | 'invalidBlockHeight' | 'timestampExtrinsicNoArgumentsForBlock' | 'timestampExtrinsicNoTimestampForBlock' | 'noTimestampExtrinsicForHash' | 'timestampExtrinsicNoArgumentsForHash' | 'txMemoUndefined' | 'txMemoIncorrect' | 'txTypeNotFound' | 'txNoMessage' | 'broadcastChainNotSupported' | 'broadcastRejected' | 'broadcastFailed' | 'txNotFound' | 'txReceiptNotFound' | 'txParsingError' | 'txLogsParsingError' | 'txFailed' | 'jobDataParsingError' | 'dataformRunFailed' | 'dataformAssertionFailed' | 'blockNotFound' | 'balanceNotFound' | 'blockbookCallFailed' | 'previousTxEntryInvalid' | 'configError' | 'unsafeTestDatabase' | 'synthSwapDisallowed' | 'noQuoteResponse' | 'invalidProviderResponse' | 'noPoolAssetsFound' | 'noThorchainPools' | 'noMayachainPools' | 'noThorchainNetworkInfo' | 'invalidAffiliateFee' | 'invalidBuyAssetAddress' | 'invalidSellAssetAddress' | 'invalidSourceAddress' | 'invalidSourceAddressList' | 'invalidRefundAddress' | 'invalidDestinationAddress' | 'invalidParam' | 'xrpAddressRequiresTag' | 'invalidChainId' | 'invalidChain' | 'unsupportedChainId' | 'unsupportedEVMChainId' | 'unsupportedMethod' | 'unsupportedProvider' | 'refundAddressUnsupportedByRoute' | 'refundAddressTooLongForSellChain' | 'unsupportedProgram' | 'unsupportedEvent' | 'invalidParamsForMethod' | 'noWhitelistTokens' | 'failedFetchGasPrice' | 'chainflipBrokerApiUnavailable' | 'failedToBuildVaultSwapTransaction' | 'failedToOpenBtcPrivateChannel' | 'failedToCloseBtcPrivateChannel' | 'affiliateNotRegistered' | 'failedToCreateDepositChannel' | 'failedToRegisterAccount' | 'failedToRegisterAffiliate' | 'failedToWithdrawAffiliate' | 'failedToDeregisterAffiliate' | 'affiliateHasUnclaimedBalance' | 'affiliateRecentlyActive' | 'chainflipRecoveryAccountNotConfigured' | 'chainflipRecoveryAccountInvalid' | 'chainflipRecoveryAccountConfirmationMismatch' | 'chainflipRecoveryAccountAlreadyLinked' | 'chainflipRecoveryAccountNotLiquidityProvider' | 'failedToLinkRecoveryAccount' | 'noProviderDetailsFound' | 'noTokenListsFound' | 'catalogueRegistryFlagsUnavailable' | 'tokenNotFound' | 'tokenPriceNotFound' | 'tokenPriceUnavailable' | 'tokenPriceFailedToUpdate' | 'legsArrayIsEmpty' | 'failedToFetchQuoteForLeg' | 'noBlockHeaderFound' | 'failedToSimulateSwap' | 'swapHalted' | 'memoTooLongForSourceChain' | 'addressScreeningFailed' | 'missingScreeningConfig' | 'insufficientLiquidity' | 'noSaversFound' | 'noInbounDataFound' | 'noInboundAddressesFound' | 'noTargetAddress' | 'noInboundAddressFoundForChain' | 'noLastBlocksFound' | 'noVersionFound' | 'noConstantsFound' | 'noMimirsFound' | 'noRoutesFound' | 'geoRestrictedToken' | 'quoteNotFound' | 'providerResponseFormError' | 'ledgerWrongPayload' | 'failedToFetchTx' | 'failedBuildTransactionDetails' | 'failedToCreateRouteMetadata' | 'txBuildingTimeout' | 'noLegsForRoute' | 'insufficientBalance' | 'utxoSelectionRefused' | 'utxoFeeHeadroomInsufficient' | 'utxoBalanceBelowAmount' | 'insufficientAllowance' | 'insufficientGas' | 'unableToBuildTransaction' | 'unableToDecodeTransaction' | 'noRouterAddressFound' | 'noAggregatorAddressFound' | 'noContractInstanceFound' | 'noContractAddressFound' | 'invalidAffiliate' | 'invalidAffiliateName' | 'thornameNotFound' | 'thornameAffiliate' | 'No provider found' | 'providerStatusesUnavailable' | 'providerAssetNotFound' | 'No Record found' | 'Slippage too low' | 'tradingHalted' | 'mayanameNotFound' | 'noWrappedGasAsset' | 'aggregatorAddressNotFound' | 'routerAddressNotFound' | 'dummyAddressNotFound' | 'trackerError' | 'providerUnavailable' | 'thorchainPoolUnavailable' | 'noTradingPairs' | 'missingState' | 'ledgerSwapNotFound' | 'ledgerSwapNotReadyForTracking' | 'ledgerInvalidParsingMode' | 'ledgerWebhookNotifyFailed' | 'errorEstimatingGas' | 'apiKeyInvalid' | 'apiKeyFailedToUpdate' | 'apiKeyUpdateConflict' | 'apiKeySignatureExists' | 'apiKeyWebhookSignatureExists' | 'apiKeySignatureKeyTypeMismatch' | 'apiKeyExpired' | 'unauthorized' | 'actorAssertionInvalid' | 'actorAssertionRequired' | 'actorForbidden' | 'apiKeyVersionRequired' | 'adminOperationNotPermitted' | 'failedToCreateMemo' | 'invalidAddressForChain' | 'invalidAddress' | 'riskyAddress' | 'noRoutesToProcess' | 'sellAssetAmountTooSmall' | 'sellAssetAmountTooLarge' | 'estimatedTimeTooLong' | 'missingPrivateKey' | 'noMemoPriceProtection' | 'memoAffiliateDropped' | 'thorchainCreditMarkerDoesNotFit' | 'nodeMethodNotFound' | 'nodeRpcNotFound' | 'thirdPartyProviderNotFound' | 'quoteUnavailable' | 'targetInstructionNotFound' | 'referrerExist' | 'referrerNotFound' | 'invalidReferrer' | 'quoteLogicError' | 'missingDecimal' | 'noGasInfoInDB' | 'quoteError' | 'valueOverflow' | 'missingChainflipMeta' | 'contractAndMethodRequired' | 'tokenImageError' | 'fileNotFound' | 'fileFormatError' | 'ipError' | 'failedToSaveLedgerSwap' | 'missingValue' | 'missingDBQueryParam' | 'unableEstimateTxTime' | 'affiliateStatsMissingDate' | 'affiliateStatsMissingNextFilter' | 'affiliateStatsNoActions' | 'unsupportedNotificationEvent' | 'unsupportedNotificationChannel' | 'invalidWebhookUrl' | 'webhookDeliveryFailed' | 'serverStateNotFound' | 'apiRequestFailed' | 'apiRateLimit' | 'invalidActionStep' | 'providerIsRequired' | 'rateLimitExceeded' | 'depositChannelNotFound' | 'auditLogInsertFailed' | 'affiliateNameHistoryInsertFailed' | 'invalidRouteId' | 'invalidQuoteId' | 'invalidRoute' | 'destinationTrustlineRequired' | 'stellarHorizonUnavailable' | 'quoteExpired' | 'swapQuoteNotFound' | 'swapRouteNotFound' | 'swapTransactionFailed' | 'swapChainflipMetaMissing' | 'swapChainflipChannelFailed' | 'swapTransferTxFailed' | 'chainflipVaultSwapNotSupported' | 'chainflipVaultSwapEncodingFailed' | 'chainflipVaultSwapInvalidChain' | 'chainflipVaultSwapBitcoinCCMNotSupported' | 'chainflipVaultSwapTransactionBuildFailed' | 'zcashInvalidAddress' | 'zcashInsufficientUTXOs' | 'zcashUTXOSelectionFailed' | 'zcashTransactionBuildFailed' | 'zcashShieldedRefundMissing' | 'zcashMemoTooLong' | 'litecoinMwebAddressUnsupported' | 'zcashUnifiedAddressUnsupported' | 'zcashUnifiedReceiverUnsupported' | 'zcashShieldedMemoUnavailable' | 'zcashTransactionFormatRetired' | 'zcashNetworkUpgradeImminent' | 'invalidTokenProgram' | 'solanaOutputBelowRentExemptMinimum' | 'solanaTokenProgramUnavailable' | 'invalidRequest' | 'pubsubEventNotRegistered' | 'pubsubTopicNotFound' | 'pubsubEnvelopeParsingError' | 'invalidSpender' | 'outputAmountDeviationTooHigh' | 'inputAmountDeviationTooHigh' | 'outputBelowPublishedFloor' | 'swapSizeExceeded' | 'v2EndpointNotAllowed' | 'externalServiceFailed' | 'tenantEncryptKeyNotFound' | 'tenantKeyPairEncryptionError' | 'slip24AmountOverflow' | 'slip24InvalidSignature' | 'slip24DigestComputationFailed' | 'slip24RefundUnverifiable' | 'invalidTxHashFormat' | 'affiliateNotFound' | 'affiliateQuickSetupRunNotFound' | 'affiliateQuickSetupRunInProgress' | 'affiliateQuickSetupRunInsertFailed' | 'affiliatePayoutChangeNotFound' | 'affiliatePayoutChangeNotPending' | 'affiliateConfigInvalid' | 'nearAffiliateProviderAssetNotFound' | 'nearAffiliateDepositAddressFailed' | 'nearAffiliateDepositAddressUnknown' | 'nearAffiliateNameMismatch' | 'nearAffiliateDepositAddressClaimed' | 'nearAffiliateSaveFailed' | 'nearAffiliateNotRegistered' | 'flashnetAffiliateRegistrationFailed' | 'flashnetAffiliateClaimFailed' | 'flashnetAffiliateNotFound' | 'pactswapAffiliateRegistrationFailed' | 'pactswapAffiliateNotFound' | 'limitOrderUnsupportedChain' | 'limitOrderQuoteNotFound' | 'limitOrderRouteNotFound' | 'limitOrderNotFound' | 'limitOrderInvalidState' | 'limitOrderInvalidCursor' | 'limitOrderBuildFailed' | 'limitOrderSubmissionFailed' | 'limitOrderCancelFailed' | 'limitOrderCancelSignatureInvalid' | 'limitOrderExpirationOutOfBounds' | 'limitOrderUnsupportedFillFlags' | 'limitOrderAmountAmbiguous' | 'limitOrderChainMismatch' | 'limitOrderUnsupportedPair' | 'limitOrderProviderUnsupported' | 'limitOrderActionUnavailable' | 'limitOrderProviderError' | 'limitOrderMakerBlacklisted' | 'limitOrderInsufficientAllowance' | 'limitOrderMaxOrdersExceeded' | 'limitOrderRejected' | 'tokenAdmissionEvaluationFailed' | 'tokenAdmissionAnalysisSaveFailed' | 'tokenAdmissionVerdictWriteFailed' | 'tokenAdmissionRecordFailed' | 'tokenAdmissionSpendUnreadable' | 'rawImportFetchFailed' | 'rawImportOpenSetFailed' | 'rawImportLookupFailed' | 'rawImportLookupAmbiguous' | 'rawImportMapFailed' | 'rawImportPublishFailed' | 'rawImportChangeStoreFailed' | 'rawImportProviderUnsupported' | 'rawImportProgressFailed' | 'rawImportInvalidCursor' | 'rawImportThrottled' | 'feeFixtureRunFailed' | 'candidateTokenNotFound' | 'candidateTokenIdentifierUnavailable' | 'candidateTokenInvalidTransition' | 'candidateTokenReviewNotAcknowledged' | 'candidateTokenExtensionUnavailable' | 'swapkitTokenNotFound' | 'swapkitTokenAlreadyExists' | 'swapkitTokenDecimalsMismatch' | 'swapkitTokenImplausibleDecimals' | 'swapkitTokenDenylisted' | 'swapkitTokenFieldNotEdited' | 'swapkitTokenAlreadyBlocked' | 'swapkitTokenAlreadyRoutable' | 'swapkitTokenNotBlocked' | 'swapkitTokenNotBlockable' | 'tokenImportNotFound' | 'tokenImportInvalidState' | 'tokenImportUploadMissing' | 'tokenImportCommitInProgress' | 'tokenImportDisabled' | 'swapkitTokenDiscoveryFailed' | 'swapkitTokenDataDiscarded' | 'swapkitTokenAdmissionDecimalsMismatch';
         message?: string;
         /**
          * Provider minimum sell amount (human units), when the provider reported one
@@ -2160,9 +2300,44 @@ export type TrackTransactionResponses = {
                     count?: number;
                     interval?: number;
                     subSwapsMap?: Array<number>;
+                    display?: {
+                        /**
+                         * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                         */
+                        swappedAmount: string;
+                        /**
+                         * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                         */
+                        remainingAmount: string;
+                        /**
+                         * Output received so far, in the swap leg's toAsset units (decimal string)
+                         */
+                        receivedAmount: string;
+                        /**
+                         * Share of the swappable volume already swapped, 0-100, two decimals
+                         */
+                        percentComplete: number;
+                        /**
+                         * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                         */
+                        averageRate?: string;
+                    };
                 };
                 depositChannelId?: string;
                 depositAddress?: string;
+            };
+            /**
+             * General display values for a pending transaction, any provider
+             */
+            display?: {
+                /**
+                 * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                 */
+                timeRemaining?: string;
+                /**
+                 * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                 */
+                estimatedCompletionAt?: number;
             };
         };
         meta?: {
@@ -2275,9 +2450,44 @@ export type TrackTransactionResponses = {
                         count?: number;
                         interval?: number;
                         subSwapsMap?: Array<number>;
+                        display?: {
+                            /**
+                             * Volume swapped so far, in the swap leg's fromAsset units (decimal string)
+                             */
+                            swappedAmount: string;
+                            /**
+                             * Volume not swapped yet, in the swap leg's fromAsset units (decimal string)
+                             */
+                            remainingAmount: string;
+                            /**
+                             * Output received so far, in the swap leg's toAsset units (decimal string)
+                             */
+                            receivedAmount: string;
+                            /**
+                             * Share of the swappable volume already swapped, 0-100, two decimals
+                             */
+                            percentComplete: number;
+                            /**
+                             * receivedAmount / swappedAmount: toAsset received per fromAsset so far
+                             */
+                            averageRate?: string;
+                        };
                     };
                     depositChannelId?: string;
                     depositAddress?: string;
+                };
+                /**
+                 * General display values for a pending transaction, any provider
+                 */
+                display?: {
+                    /**
+                     * Time left as the tracker shows it: largest unit only, rounded half up ("17 hours", "1 day, 3 hours"); "Checking for updates…" once the estimate is 0 or less
+                     */
+                    timeRemaining?: string;
+                    /**
+                     * Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is "Checking for updates…"
+                     */
+                    estimatedCompletionAt?: number;
                 };
             };
             meta?: {
@@ -2347,7 +2557,7 @@ export type GetGasPricesData = {
         /**
          * Chain id, if omitted return gas for all chains with gas support
          */
-        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
+        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
         /**
          * Time frame to get gas history
          */
@@ -2372,7 +2582,7 @@ export type GetGasHistoryData = {
         /**
          * Chain id, if omitted return gas for all chains with gas support
          */
-        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
+        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
         /**
          * Time frame to get gas history
          */

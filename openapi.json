@@ -981,6 +981,38 @@
                                   "items": {
                                     "type": "number"
                                   }
+                                },
+                                "display": {
+                                  "type": "object",
+                                  "properties": {
+                                    "swappedAmount": {
+                                      "type": "string",
+                                      "description": "Volume swapped so far, in the swap leg's fromAsset units (decimal string)"
+                                    },
+                                    "remainingAmount": {
+                                      "type": "string",
+                                      "description": "Volume not swapped yet, in the swap leg's fromAsset units (decimal string)"
+                                    },
+                                    "receivedAmount": {
+                                      "type": "string",
+                                      "description": "Output received so far, in the swap leg's toAsset units (decimal string)"
+                                    },
+                                    "percentComplete": {
+                                      "type": "number",
+                                      "description": "Share of the swappable volume already swapped, 0-100, two decimals"
+                                    },
+                                    "averageRate": {
+                                      "description": "receivedAmount / swappedAmount: toAsset received per fromAsset so far",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "swappedAmount",
+                                    "remainingAmount",
+                                    "receivedAmount",
+                                    "percentComplete"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "additionalProperties": false
@@ -990,6 +1022,21 @@
                             },
                             "depositAddress": {
                               "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "display": {
+                          "description": "General display values for a pending transaction, any provider",
+                          "type": "object",
+                          "properties": {
+                            "timeRemaining": {
+                              "description": "Time left as the tracker shows it: largest unit only, rounded half up (\"17 hours\", \"1 day, 3 hours\"); \"Checking for updates…\" once the estimate is 0 or less",
+                              "type": "string"
+                            },
+                            "estimatedCompletionAt": {
+                              "description": "Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is \"Checking for updates…\"",
+                              "type": "number"
                             }
                           },
                           "additionalProperties": false
@@ -1579,6 +1626,38 @@
                                         "items": {
                                           "type": "number"
                                         }
+                                      },
+                                      "display": {
+                                        "type": "object",
+                                        "properties": {
+                                          "swappedAmount": {
+                                            "type": "string",
+                                            "description": "Volume swapped so far, in the swap leg's fromAsset units (decimal string)"
+                                          },
+                                          "remainingAmount": {
+                                            "type": "string",
+                                            "description": "Volume not swapped yet, in the swap leg's fromAsset units (decimal string)"
+                                          },
+                                          "receivedAmount": {
+                                            "type": "string",
+                                            "description": "Output received so far, in the swap leg's toAsset units (decimal string)"
+                                          },
+                                          "percentComplete": {
+                                            "type": "number",
+                                            "description": "Share of the swappable volume already swapped, 0-100, two decimals"
+                                          },
+                                          "averageRate": {
+                                            "description": "receivedAmount / swappedAmount: toAsset received per fromAsset so far",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "swappedAmount",
+                                          "remainingAmount",
+                                          "receivedAmount",
+                                          "percentComplete"
+                                        ],
+                                        "additionalProperties": false
                                       }
                                     },
                                     "additionalProperties": false
@@ -1588,6 +1667,21 @@
                                   },
                                   "depositAddress": {
                                     "type": "string"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              "display": {
+                                "description": "General display values for a pending transaction, any provider",
+                                "type": "object",
+                                "properties": {
+                                  "timeRemaining": {
+                                    "description": "Time left as the tracker shows it: largest unit only, rounded half up (\"17 hours\", \"1 day, 3 hours\"); \"Checking for updates…\" once the estimate is 0 or less",
+                                    "type": "string"
+                                  },
+                                  "estimatedCompletionAt": {
+                                    "description": "Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is \"Checking for updates…\"",
+                                    "type": "number"
                                   }
                                 },
                                 "additionalProperties": false
@@ -2052,6 +2146,7 @@
                 "litecoin",
                 "mayachain-mainnet-v1",
                 "near",
+                "pearl",
                 "solana",
                 "0x534e5f4d41494e",
                 "stellar",
@@ -2135,6 +2230,7 @@
                 "litecoin",
                 "mayachain-mainnet-v1",
                 "near",
+                "pearl",
                 "solana",
                 "0x534e5f4d41494e",
                 "stellar",
@@ -5181,6 +5277,38 @@
                         "items": {
                           "type": "number"
                         }
+                      },
+                      "display": {
+                        "type": "object",
+                        "properties": {
+                          "swappedAmount": {
+                            "type": "string",
+                            "description": "Volume swapped so far, in the swap leg's fromAsset units (decimal string)"
+                          },
+                          "remainingAmount": {
+                            "type": "string",
+                            "description": "Volume not swapped yet, in the swap leg's fromAsset units (decimal string)"
+                          },
+                          "receivedAmount": {
+                            "type": "string",
+                            "description": "Output received so far, in the swap leg's toAsset units (decimal string)"
+                          },
+                          "percentComplete": {
+                            "type": "number",
+                            "description": "Share of the swappable volume already swapped, 0-100, two decimals"
+                          },
+                          "averageRate": {
+                            "description": "receivedAmount / swappedAmount: toAsset received per fromAsset so far",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "swappedAmount",
+                          "remainingAmount",
+                          "receivedAmount",
+                          "percentComplete"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "additionalProperties": false
@@ -5190,6 +5318,21 @@
                   },
                   "depositAddress": {
                     "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "display": {
+                "description": "General display values for a pending transaction, any provider",
+                "type": "object",
+                "properties": {
+                  "timeRemaining": {
+                    "description": "Time left as the tracker shows it: largest unit only, rounded half up (\"17 hours\", \"1 day, 3 hours\"); \"Checking for updates…\" once the estimate is 0 or less",
+                    "type": "string"
+                  },
+                  "estimatedCompletionAt": {
+                    "description": "Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is \"Checking for updates…\"",
+                    "type": "number"
                   }
                 },
                 "additionalProperties": false
@@ -5779,6 +5922,38 @@
                               "items": {
                                 "type": "number"
                               }
+                            },
+                            "display": {
+                              "type": "object",
+                              "properties": {
+                                "swappedAmount": {
+                                  "type": "string",
+                                  "description": "Volume swapped so far, in the swap leg's fromAsset units (decimal string)"
+                                },
+                                "remainingAmount": {
+                                  "type": "string",
+                                  "description": "Volume not swapped yet, in the swap leg's fromAsset units (decimal string)"
+                                },
+                                "receivedAmount": {
+                                  "type": "string",
+                                  "description": "Output received so far, in the swap leg's toAsset units (decimal string)"
+                                },
+                                "percentComplete": {
+                                  "type": "number",
+                                  "description": "Share of the swappable volume already swapped, 0-100, two decimals"
+                                },
+                                "averageRate": {
+                                  "description": "receivedAmount / swappedAmount: toAsset received per fromAsset so far",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "swappedAmount",
+                                "remainingAmount",
+                                "receivedAmount",
+                                "percentComplete"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "additionalProperties": false
@@ -5788,6 +5963,21 @@
                         },
                         "depositAddress": {
                           "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "display": {
+                      "description": "General display values for a pending transaction, any provider",
+                      "type": "object",
+                      "properties": {
+                        "timeRemaining": {
+                          "description": "Time left as the tracker shows it: largest unit only, rounded half up (\"17 hours\", \"1 day, 3 hours\"); \"Checking for updates…\" once the estimate is 0 or less",
+                          "type": "string"
+                        },
+                        "estimatedCompletionAt": {
+                          "description": "Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is \"Checking for updates…\"",
+                          "type": "number"
                         }
                       },
                       "additionalProperties": false
@@ -6480,6 +6670,38 @@
                             "items": {
                               "type": "number"
                             }
+                          },
+                          "display": {
+                            "type": "object",
+                            "properties": {
+                              "swappedAmount": {
+                                "type": "string",
+                                "description": "Volume swapped so far, in the swap leg's fromAsset units (decimal string)"
+                              },
+                              "remainingAmount": {
+                                "type": "string",
+                                "description": "Volume not swapped yet, in the swap leg's fromAsset units (decimal string)"
+                              },
+                              "receivedAmount": {
+                                "type": "string",
+                                "description": "Output received so far, in the swap leg's toAsset units (decimal string)"
+                              },
+                              "percentComplete": {
+                                "type": "number",
+                                "description": "Share of the swappable volume already swapped, 0-100, two decimals"
+                              },
+                              "averageRate": {
+                                "description": "receivedAmount / swappedAmount: toAsset received per fromAsset so far",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "swappedAmount",
+                              "remainingAmount",
+                              "receivedAmount",
+                              "percentComplete"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "additionalProperties": false
@@ -6489,6 +6711,21 @@
                       },
                       "depositAddress": {
                         "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "display": {
+                    "description": "General display values for a pending transaction, any provider",
+                    "type": "object",
+                    "properties": {
+                      "timeRemaining": {
+                        "description": "Time left as the tracker shows it: largest unit only, rounded half up (\"17 hours\", \"1 day, 3 hours\"); \"Checking for updates…\" once the estimate is 0 or less",
+                        "type": "string"
+                      },
+                      "estimatedCompletionAt": {
+                        "description": "Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is \"Checking for updates…\"",
+                        "type": "number"
                       }
                     },
                     "additionalProperties": false
@@ -7078,6 +7315,38 @@
                                   "items": {
                                     "type": "number"
                                   }
+                                },
+                                "display": {
+                                  "type": "object",
+                                  "properties": {
+                                    "swappedAmount": {
+                                      "type": "string",
+                                      "description": "Volume swapped so far, in the swap leg's fromAsset units (decimal string)"
+                                    },
+                                    "remainingAmount": {
+                                      "type": "string",
+                                      "description": "Volume not swapped yet, in the swap leg's fromAsset units (decimal string)"
+                                    },
+                                    "receivedAmount": {
+                                      "type": "string",
+                                      "description": "Output received so far, in the swap leg's toAsset units (decimal string)"
+                                    },
+                                    "percentComplete": {
+                                      "type": "number",
+                                      "description": "Share of the swappable volume already swapped, 0-100, two decimals"
+                                    },
+                                    "averageRate": {
+                                      "description": "receivedAmount / swappedAmount: toAsset received per fromAsset so far",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "swappedAmount",
+                                    "remainingAmount",
+                                    "receivedAmount",
+                                    "percentComplete"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "additionalProperties": false
@@ -7087,6 +7356,21 @@
                             },
                             "depositAddress": {
                               "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "display": {
+                          "description": "General display values for a pending transaction, any provider",
+                          "type": "object",
+                          "properties": {
+                            "timeRemaining": {
+                              "description": "Time left as the tracker shows it: largest unit only, rounded half up (\"17 hours\", \"1 day, 3 hours\"); \"Checking for updates…\" once the estimate is 0 or less",
+                              "type": "string"
+                            },
+                            "estimatedCompletionAt": {
+                              "description": "Estimated completion time, unix seconds: now + the larger of timeRemaining and the real time left, so never earlier than timeRemaining implies. Absent when timeRemaining is \"Checking for updates…\"",
+                              "type": "number"
                             }
                           },
                           "additionalProperties": false
@@ -8883,6 +9167,9 @@
                     "txMemoIncorrect",
                     "txTypeNotFound",
                     "txNoMessage",
+                    "broadcastChainNotSupported",
+                    "broadcastRejected",
+                    "broadcastFailed",
                     "txNotFound",
                     "txReceiptNotFound",
                     "txParsingError",
@@ -9203,6 +9490,11 @@
                     "swapkitTokenAlreadyRoutable",
                     "swapkitTokenNotBlocked",
                     "swapkitTokenNotBlockable",
+                    "tokenImportNotFound",
+                    "tokenImportInvalidState",
+                    "tokenImportUploadMissing",
+                    "tokenImportCommitInProgress",
+                    "tokenImportDisabled",
                     "swapkitTokenDiscoveryFailed",
                     "swapkitTokenDataDiscarded",
                     "swapkitTokenAdmissionDecimalsMismatch"
