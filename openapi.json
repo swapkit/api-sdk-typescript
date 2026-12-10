@@ -9399,6 +9399,8 @@
                     "invalidTokenProgram",
                     "solanaOutputBelowRentExemptMinimum",
                     "solanaTokenProgramUnavailable",
+                    "solanaPayoutAddressNotWallet",
+                    "solanaPayoutAddressCheckFailed",
                     "invalidRequest",
                     "pubsubEventNotRegistered",
                     "pubsubTopicNotFound",
