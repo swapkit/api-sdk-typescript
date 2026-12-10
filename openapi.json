@@ -9569,6 +9569,11 @@
                     "swapkitTokenAlreadyRoutable",
                     "swapkitTokenNotBlocked",
                     "swapkitTokenNotBlockable",
+                    "tokenImportNotFound",
+                    "tokenImportInvalidState",
+                    "tokenImportUploadMissing",
+                    "tokenImportCommitInProgress",
+                    "tokenImportDisabled",
                     "swapkitTokenDiscoveryFailed",
                     "swapkitTokenDataDiscarded",
                     "swapkitTokenAdmissionDecimalsMismatch"
