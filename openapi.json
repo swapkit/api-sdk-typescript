@@ -777,7 +777,8 @@
                         "reverted",
                         "replaced",
                         "retries_exceeded",
-                        "parsing_error"
+                        "parsing_error",
+                        "expect_to_be_swapped"
                       ]
                     },
                     "fromAsset": {
@@ -1255,7 +1256,7 @@
                         },
                         "privacyMode": {
                           "type": "boolean",
-                          "description": "True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
+                          "description": "True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
                         },
                         "redacted": {
                           "type": "boolean"
@@ -1422,7 +1423,8 @@
                               "reverted",
                               "replaced",
                               "retries_exceeded",
-                              "parsing_error"
+                              "parsing_error",
+                              "expect_to_be_swapped"
                             ]
                           },
                           "fromAsset": {
@@ -1900,7 +1902,7 @@
                               },
                               "privacyMode": {
                                 "type": "boolean",
-                                "description": "True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
+                                "description": "True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
                               },
                               "redacted": {
                                 "type": "boolean"
@@ -4946,6 +4948,11 @@
             "type": "string",
             "description": "Deposit address associated with a deposit channel"
           },
+          "swapId": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "`swapId` returned by /v3/swap. Context for a request that also sends `hash` and `chainId`, `depositChannelId` or `depositAddress`; it cannot be sent alone. With `hash` and `chainId`, it fills in a THORChain or Maya swap the protocol has not recorded yet, such as one paid from a shielded Zcash address. A swapId naming a swap the request cannot be (another protocol, another sell chain, another deposit channel) is a 400 `swapIdMismatch`."
+          },
           "token": {
             "type": "string",
             "description": "Share-link token (`t` on a track.swapkit.dev link) issued to the API key that opened a confidential swap. A valid token unlocks the full response for any API key; without it, confidential swaps are redacted unless the caller opened the deposit channel."
@@ -5075,7 +5082,8 @@
               "reverted",
               "replaced",
               "retries_exceeded",
-              "parsing_error"
+              "parsing_error",
+              "expect_to_be_swapped"
             ]
           },
           "fromAsset": {
@@ -5553,7 +5561,7 @@
               },
               "privacyMode": {
                 "type": "boolean",
-                "description": "True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
+                "description": "True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
               },
               "redacted": {
                 "type": "boolean"
@@ -5720,7 +5728,8 @@
                     "reverted",
                     "replaced",
                     "retries_exceeded",
-                    "parsing_error"
+                    "parsing_error",
+                    "expect_to_be_swapped"
                   ]
                 },
                 "fromAsset": {
@@ -6198,7 +6207,7 @@
                     },
                     "privacyMode": {
                       "type": "boolean",
-                      "description": "True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
+                      "description": "True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
                     },
                     "redacted": {
                       "type": "boolean"
@@ -6468,7 +6477,8 @@
                   "reverted",
                   "replaced",
                   "retries_exceeded",
-                  "parsing_error"
+                  "parsing_error",
+                  "expect_to_be_swapped"
                 ]
               },
               "fromAsset": {
@@ -6946,7 +6956,7 @@
                   },
                   "privacyMode": {
                     "type": "boolean",
-                    "description": "True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
+                    "description": "True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
                   },
                   "redacted": {
                     "type": "boolean"
@@ -7113,7 +7123,8 @@
                         "reverted",
                         "replaced",
                         "retries_exceeded",
-                        "parsing_error"
+                        "parsing_error",
+                        "expect_to_be_swapped"
                       ]
                     },
                     "fromAsset": {
@@ -7591,7 +7602,7 @@
                         },
                         "privacyMode": {
                           "type": "boolean",
-                          "description": "True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
+                          "description": "True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise"
                         },
                         "redacted": {
                           "type": "boolean"
@@ -9367,6 +9378,7 @@
                     "providerIsRequired",
                     "rateLimitExceeded",
                     "depositChannelNotFound",
+                    "swapIdMismatch",
                     "auditLogInsertFailed",
                     "affiliateNameHistoryInsertFailed",
                     "invalidRouteId",
