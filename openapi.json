@@ -9327,6 +9327,7 @@
                     "actorAssertionInvalid",
                     "actorAssertionRequired",
                     "actorForbidden",
+                    "evmAffiliateManagedBySwapKit",
                     "apiKeyVersionRequired",
                     "adminOperationNotPermitted",
                     "failedToCreateMemo",
