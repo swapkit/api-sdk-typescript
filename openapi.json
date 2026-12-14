@@ -9475,6 +9475,7 @@
                     "limitOrderSubmissionFailed",
                     "limitOrderCancelFailed",
                     "limitOrderCancelSignatureInvalid",
+                    "limitOrderCancelTxInvalid",
                     "limitOrderExpirationOutOfBounds",
                     "limitOrderUnsupportedFillFlags",
                     "limitOrderAmountAmbiguous",
