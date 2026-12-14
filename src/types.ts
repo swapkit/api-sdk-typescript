@@ -357,7 +357,7 @@ export type TrackTransactionResponse = {
         providerExplorerUrl?: string;
         affiliate?: string;
         fees?: Array<{
-            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
             amount: string;
             amountBps?: number;
             asset: string;
@@ -507,7 +507,7 @@ export type TrackTransactionResponse = {
             providerExplorerUrl?: string;
             affiliate?: string;
             fees?: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -689,7 +689,7 @@ export type TrackLedgerSwapResponse = {
             providerExplorerUrl?: string;
             affiliate?: string;
             fees?: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -839,7 +839,7 @@ export type TrackLedgerSwapResponse = {
                 providerExplorerUrl?: string;
                 affiliate?: string;
                 fees?: Array<{
-                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                     amount: string;
                     amountBps?: number;
                     asset: string;
@@ -1071,6 +1071,10 @@ export type GetQuoteRequest = {
      * Only return routes with one of these txHints. Returns 404 noRoutesFound if none match.
      */
     txHints?: Array<'simpleTransfer' | 'transferWithMemo' | 'contractCall'>;
+    /**
+     * Set to true, together with sourceAddress, to price network fees from that wallet. On UTXO sell chains (BTC, BCH, LTC, DOGE, DASH) the inbound fee is computed from the wallet's own inputs, as the transaction /v3/swap would build. On EVM token sells an additional fee of type `approval` is returned when the wallet's allowance does not cover the sell amount. Ignored without a sourceAddress valid on the sell chain. Inherited by /v3/swap.
+     */
+    estimateFeesFromSourceAddress?: boolean;
 };
 
 export type GetQuoteResponse = {
@@ -1112,7 +1116,7 @@ export type GetQuoteResponse = {
          */
         expectedBuyAmountMaxSlippage?: string;
         fees: Array<{
-            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
             amount: string;
             amountBps?: number;
             asset: string;
@@ -1189,7 +1193,7 @@ export type GetQuoteResponse = {
              */
             expectedBuyAmountMaxSlippage?: string;
             fees: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -1394,7 +1398,7 @@ export type ExecuteSwapResponse = {
      */
     expectedBuyAmountMaxSlippage?: string;
     fees: Array<{
-        type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+        type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
         amount: string;
         amountBps?: number;
         asset: string;
@@ -1471,7 +1475,7 @@ export type ExecuteSwapResponse = {
          */
         expectedBuyAmountMaxSlippage?: string;
         fees: Array<{
-            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
             amount: string;
             amountBps?: number;
             asset: string;
@@ -2352,7 +2356,7 @@ export type TrackTransactionResponses = {
             providerExplorerUrl?: string;
             affiliate?: string;
             fees?: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -2502,7 +2506,7 @@ export type TrackTransactionResponses = {
                 providerExplorerUrl?: string;
                 affiliate?: string;
                 fees?: Array<{
-                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                     amount: string;
                     amountBps?: number;
                     asset: string;

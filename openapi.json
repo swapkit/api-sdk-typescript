@@ -1084,7 +1084,8 @@
                                   "affiliate",
                                   "service",
                                   "tax",
-                                  "priority"
+                                  "priority",
+                                  "approval"
                                 ]
                               },
                               "amount": {
@@ -1730,7 +1731,8 @@
                                         "affiliate",
                                         "service",
                                         "tax",
-                                        "priority"
+                                        "priority",
+                                        "approval"
                                       ]
                                     },
                                     "amount": {
@@ -5389,7 +5391,8 @@
                         "affiliate",
                         "service",
                         "tax",
-                        "priority"
+                        "priority",
+                        "approval"
                       ]
                     },
                     "amount": {
@@ -6035,7 +6038,8 @@
                               "affiliate",
                               "service",
                               "tax",
-                              "priority"
+                              "priority",
+                              "approval"
                             ]
                           },
                           "amount": {
@@ -6784,7 +6788,8 @@
                             "affiliate",
                             "service",
                             "tax",
-                            "priority"
+                            "priority",
+                            "approval"
                           ]
                         },
                         "amount": {
@@ -7430,7 +7435,8 @@
                                   "affiliate",
                                   "service",
                                   "tax",
-                                  "priority"
+                                  "priority",
+                                  "approval"
                                 ]
                               },
                               "amount": {
@@ -8438,6 +8444,10 @@
             },
             "description": "Only return routes with one of these txHints. Returns 404 noRoutesFound if none match.",
             "x-docs-description": "Only return routes your wallet can sign.\n\n- `simpleTransfer` — transfer to a deposit address\n- `transferWithMemo` — transfer with a memo or OP_RETURN\n- `contractCall` — calldata to a contract\n\nAn alternative to filtering by `providers` — a provider can emit different shapes per chain. No match returns `404 noRoutesFound`."
+          },
+          "estimateFeesFromSourceAddress": {
+            "type": "boolean",
+            "description": "Set to true, together with sourceAddress, to price network fees from that wallet. On UTXO sell chains (BTC, BCH, LTC, DOGE, DASH) the inbound fee is computed from the wallet's own inputs, as the transaction /v3/swap would build. On EVM token sells an additional fee of type `approval` is returned when the wallet's allowance does not cover the sell amount. Ignored without a sourceAddress valid on the sell chain. Inherited by /v3/swap."
           }
         },
         "required": [
@@ -8504,7 +8514,8 @@
                           "affiliate",
                           "service",
                           "tax",
-                          "priority"
+                          "priority",
+                          "approval"
                         ]
                       },
                       "amount": {
@@ -8775,7 +8786,8 @@
                                 "affiliate",
                                 "service",
                                 "tax",
-                                "priority"
+                                "priority",
+                                "approval"
                               ]
                             },
                             "amount": {
@@ -9688,7 +9700,8 @@
                     "affiliate",
                     "service",
                     "tax",
-                    "priority"
+                    "priority",
+                    "approval"
                   ]
                 },
                 "amount": {
@@ -9959,7 +9972,8 @@
                           "affiliate",
                           "service",
                           "tax",
-                          "priority"
+                          "priority",
+                          "approval"
                         ]
                       },
                       "amount": {
