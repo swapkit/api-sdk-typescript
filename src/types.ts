@@ -240,6 +240,10 @@ export type TrackTransactionRequest = {
      */
     depositAddress?: string;
     /**
+     * `swapId` returned by /v3/swap. Context for a request that also sends `hash` and `chainId`, `depositChannelId` or `depositAddress`; it cannot be sent alone. With `hash` and `chainId`, it fills in a THORChain or Maya swap the protocol has not recorded yet, such as one paid from a shielded Zcash address. A swapId naming a swap the request cannot be (another protocol, another sell chain, another deposit channel) is a 400 `swapIdMismatch`.
+     */
+    swapId?: string;
+    /**
      * Share-link token (`t` on a track.swapkit.dev link) issued to the API key that opened a confidential swap. A valid token unlocks the full response for any API key; without it, confidential swaps are redacted unless the caller opened the deposit channel.
      */
     token?: string;
@@ -255,7 +259,7 @@ export type TrackTransactionResponse = {
     block: number;
     type: 'approve' | 'claim' | 'deposit' | 'lending' | 'lp_action' | 'native_contract_call' | 'native_send' | 'stake' | 'unstake' | 'streaming_swap' | 'swap' | 'thorname_action' | 'token_contract_call' | 'token_transfer' | 'unknown' | 'donate';
     status: 'unknown' | 'not_started' | 'pending' | 'swapping' | 'completed' | 'refunded' | 'failed';
-    trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error';
+    trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error' | 'expect_to_be_swapped';
     fromAsset: string;
     fromAmount: string;
     fromAddress: string;
@@ -353,7 +357,7 @@ export type TrackTransactionResponse = {
         providerExplorerUrl?: string;
         affiliate?: string;
         fees?: Array<{
-            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
             amount: string;
             amountBps?: number;
             asset: string;
@@ -381,7 +385,7 @@ export type TrackTransactionResponse = {
         refundReason?: string;
         manualRefund?: boolean;
         /**
-         * True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
+         * True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
          */
         privacyMode?: boolean;
         redacted?: boolean;
@@ -405,7 +409,7 @@ export type TrackTransactionResponse = {
         block: number;
         type: 'approve' | 'claim' | 'deposit' | 'lending' | 'lp_action' | 'native_contract_call' | 'native_send' | 'stake' | 'unstake' | 'streaming_swap' | 'swap' | 'thorname_action' | 'token_contract_call' | 'token_transfer' | 'unknown' | 'donate';
         status: 'unknown' | 'not_started' | 'pending' | 'swapping' | 'completed' | 'refunded' | 'failed';
-        trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error';
+        trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error' | 'expect_to_be_swapped';
         fromAsset: string;
         fromAmount: string;
         fromAddress: string;
@@ -503,7 +507,7 @@ export type TrackTransactionResponse = {
             providerExplorerUrl?: string;
             affiliate?: string;
             fees?: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -531,7 +535,7 @@ export type TrackTransactionResponse = {
             refundReason?: string;
             manualRefund?: boolean;
             /**
-             * True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
+             * True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
              */
             privacyMode?: boolean;
             redacted?: boolean;
@@ -587,7 +591,7 @@ export type TrackLedgerSwapResponse = {
         block: number;
         type: 'approve' | 'claim' | 'deposit' | 'lending' | 'lp_action' | 'native_contract_call' | 'native_send' | 'stake' | 'unstake' | 'streaming_swap' | 'swap' | 'thorname_action' | 'token_contract_call' | 'token_transfer' | 'unknown' | 'donate';
         status: 'unknown' | 'not_started' | 'pending' | 'swapping' | 'completed' | 'refunded' | 'failed';
-        trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error';
+        trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error' | 'expect_to_be_swapped';
         fromAsset: string;
         fromAmount: string;
         fromAddress: string;
@@ -685,7 +689,7 @@ export type TrackLedgerSwapResponse = {
             providerExplorerUrl?: string;
             affiliate?: string;
             fees?: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -713,7 +717,7 @@ export type TrackLedgerSwapResponse = {
             refundReason?: string;
             manualRefund?: boolean;
             /**
-             * True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
+             * True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
              */
             privacyMode?: boolean;
             redacted?: boolean;
@@ -737,7 +741,7 @@ export type TrackLedgerSwapResponse = {
             block: number;
             type: 'approve' | 'claim' | 'deposit' | 'lending' | 'lp_action' | 'native_contract_call' | 'native_send' | 'stake' | 'unstake' | 'streaming_swap' | 'swap' | 'thorname_action' | 'token_contract_call' | 'token_transfer' | 'unknown' | 'donate';
             status: 'unknown' | 'not_started' | 'pending' | 'swapping' | 'completed' | 'refunded' | 'failed';
-            trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error';
+            trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error' | 'expect_to_be_swapped';
             fromAsset: string;
             fromAmount: string;
             fromAddress: string;
@@ -835,7 +839,7 @@ export type TrackLedgerSwapResponse = {
                 providerExplorerUrl?: string;
                 affiliate?: string;
                 fees?: Array<{
-                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                     amount: string;
                     amountBps?: number;
                     asset: string;
@@ -863,7 +867,7 @@ export type TrackLedgerSwapResponse = {
                 refundReason?: string;
                 manualRefund?: boolean;
                 /**
-                 * True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
+                 * True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
                  */
                 privacyMode?: boolean;
                 redacted?: boolean;
@@ -1067,6 +1071,10 @@ export type GetQuoteRequest = {
      * Only return routes with one of these txHints. Returns 404 noRoutesFound if none match.
      */
     txHints?: Array<'simpleTransfer' | 'transferWithMemo' | 'contractCall'>;
+    /**
+     * Set to true, together with sourceAddress, to price network fees from that wallet. On UTXO sell chains (BTC, BCH, LTC, DOGE, DASH) the inbound fee is computed from the wallet's own inputs, as the transaction /v3/swap would build. On EVM token sells an additional fee of type `approval` is returned when the wallet's allowance does not cover the sell amount. Ignored without a sourceAddress valid on the sell chain. Inherited by /v3/swap.
+     */
+    estimateFeesFromSourceAddress?: boolean;
 };
 
 export type GetQuoteResponse = {
@@ -1108,7 +1116,7 @@ export type GetQuoteResponse = {
          */
         expectedBuyAmountMaxSlippage?: string;
         fees: Array<{
-            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
             amount: string;
             amountBps?: number;
             asset: string;
@@ -1185,7 +1193,7 @@ export type GetQuoteResponse = {
              */
             expectedBuyAmountMaxSlippage?: string;
             fees: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -1272,7 +1280,7 @@ export type GetQuoteResponse = {
     error?: string;
     providerErrors?: Array<{
         provider?: 'CHAINFLIP' | 'CHAINFLIP_STREAMING' | 'MAYACHAIN' | 'MAYACHAIN_STREAMING' | 'ONEINCH' | 'PANCAKESWAP' | 'SUSHISWAP_V2' | 'THORCHAIN' | 'THORCHAIN_STREAMING' | 'TRADERJOE_V2' | 'UNISWAP_V2' | 'UNISWAP_V3' | 'JUPITER' | 'OKX' | 'NEAR' | 'GARDEN' | 'HARBOR' | 'FLASHNET' | 'MAYAN' | 'RELAY' | 'PACTSWAP' | 'PANGOLIN_V1' | 'CAVIAR_V1' | 'OPENOCEAN_V2' | 'OCISWAP_V1' | 'CAMELOT_V3';
-        errorCode?: 'noRpcFallbacks' | 'requestTimeout' | 'invalidApiVersion' | 'isSanctionedAddress' | 'unknownError' | 'collectorEgressForbidden' | 'collectorUpstreamHttpError' | 'collectorUpstreamTransient' | 'collectorRetriesExhausted' | 'collectorUnreachable' | 'mergeScriptResultMissing' | 'mergeTargetFailed' | 'internalServerError' | 'upstreamDependencyFailed' | 'chainflipSwapNotFound' | 'test_error' | 'blockHeaderNotFound' | 'blockHashNotFoundAtHeight' | 'blackListAsset' | 'txHashMissing' | 'invalidAsset' | 'assetDecimalsUnknown' | 'currentBlockHeaderNotFound' | 'failedToRetrieveBalance' | 'failedToRetrieveBlock' | 'failedToRetrieveFees' | 'notImplementedBCH' | 'notImplementedDoge' | 'noPoolsFound' | 'noVaultsFound' | 'noTxFound' | 'multipleCosmosMessages' | 'heightOrHashNotProvided' | 'priceTooVolatile' | 'unknownDenom' | 'invalidBlockHeight' | 'timestampExtrinsicNoArgumentsForBlock' | 'timestampExtrinsicNoTimestampForBlock' | 'noTimestampExtrinsicForHash' | 'timestampExtrinsicNoArgumentsForHash' | 'txMemoUndefined' | 'txMemoIncorrect' | 'txTypeNotFound' | 'txNoMessage' | 'broadcastChainNotSupported' | 'broadcastRejected' | 'broadcastFailed' | 'txNotFound' | 'txReceiptNotFound' | 'txParsingError' | 'txLogsParsingError' | 'txFailed' | 'jobDataParsingError' | 'dataformRunFailed' | 'dataformAssertionFailed' | 'blockNotFound' | 'balanceNotFound' | 'blockbookCallFailed' | 'previousTxEntryInvalid' | 'configError' | 'unsafeTestDatabase' | 'synthSwapDisallowed' | 'noQuoteResponse' | 'invalidProviderResponse' | 'noPoolAssetsFound' | 'noThorchainPools' | 'noMayachainPools' | 'noThorchainNetworkInfo' | 'invalidAffiliateFee' | 'invalidBuyAssetAddress' | 'invalidSellAssetAddress' | 'invalidSourceAddress' | 'invalidSourceAddressList' | 'invalidRefundAddress' | 'invalidDestinationAddress' | 'invalidParam' | 'xrpAddressRequiresTag' | 'invalidChainId' | 'invalidChain' | 'unsupportedChainId' | 'unsupportedEVMChainId' | 'unsupportedMethod' | 'unsupportedProvider' | 'refundAddressUnsupportedByRoute' | 'refundAddressTooLongForSellChain' | 'unsupportedProgram' | 'unsupportedEvent' | 'invalidParamsForMethod' | 'noWhitelistTokens' | 'failedFetchGasPrice' | 'chainflipBrokerApiUnavailable' | 'failedToBuildVaultSwapTransaction' | 'failedToOpenBtcPrivateChannel' | 'failedToCloseBtcPrivateChannel' | 'affiliateNotRegistered' | 'failedToCreateDepositChannel' | 'failedToRegisterAccount' | 'failedToRegisterAffiliate' | 'failedToWithdrawAffiliate' | 'failedToDeregisterAffiliate' | 'affiliateHasUnclaimedBalance' | 'affiliateRecentlyActive' | 'chainflipRecoveryAccountNotConfigured' | 'chainflipRecoveryAccountInvalid' | 'chainflipRecoveryAccountConfirmationMismatch' | 'chainflipRecoveryAccountAlreadyLinked' | 'chainflipRecoveryAccountNotLiquidityProvider' | 'failedToLinkRecoveryAccount' | 'noProviderDetailsFound' | 'noTokenListsFound' | 'catalogueRegistryFlagsUnavailable' | 'tokenNotFound' | 'tokenPriceNotFound' | 'tokenPriceUnavailable' | 'tokenPriceFailedToUpdate' | 'legsArrayIsEmpty' | 'failedToFetchQuoteForLeg' | 'noBlockHeaderFound' | 'failedToSimulateSwap' | 'swapHalted' | 'memoTooLongForSourceChain' | 'addressScreeningFailed' | 'missingScreeningConfig' | 'insufficientLiquidity' | 'noSaversFound' | 'noInbounDataFound' | 'noInboundAddressesFound' | 'noTargetAddress' | 'noInboundAddressFoundForChain' | 'noLastBlocksFound' | 'noVersionFound' | 'noConstantsFound' | 'noMimirsFound' | 'noRoutesFound' | 'geoRestrictedToken' | 'quoteNotFound' | 'providerResponseFormError' | 'ledgerWrongPayload' | 'failedToFetchTx' | 'failedBuildTransactionDetails' | 'failedToCreateRouteMetadata' | 'txBuildingTimeout' | 'noLegsForRoute' | 'insufficientBalance' | 'utxoSelectionRefused' | 'utxoFeeHeadroomInsufficient' | 'utxoBalanceBelowAmount' | 'insufficientAllowance' | 'insufficientGas' | 'unableToBuildTransaction' | 'unableToDecodeTransaction' | 'noRouterAddressFound' | 'noAggregatorAddressFound' | 'noContractInstanceFound' | 'noContractAddressFound' | 'invalidAffiliate' | 'invalidAffiliateName' | 'thornameNotFound' | 'thornameAffiliate' | 'No provider found' | 'providerStatusesUnavailable' | 'providerAssetNotFound' | 'No Record found' | 'Slippage too low' | 'tradingHalted' | 'mayanameNotFound' | 'noWrappedGasAsset' | 'aggregatorAddressNotFound' | 'routerAddressNotFound' | 'dummyAddressNotFound' | 'trackerError' | 'providerUnavailable' | 'thorchainPoolUnavailable' | 'noTradingPairs' | 'missingState' | 'ledgerSwapNotFound' | 'ledgerSwapNotReadyForTracking' | 'ledgerInvalidParsingMode' | 'ledgerWebhookNotifyFailed' | 'errorEstimatingGas' | 'apiKeyInvalid' | 'apiKeyFailedToUpdate' | 'apiKeyUpdateConflict' | 'apiKeySignatureExists' | 'apiKeyWebhookSignatureExists' | 'apiKeySignatureKeyTypeMismatch' | 'apiKeyExpired' | 'unauthorized' | 'actorAssertionInvalid' | 'actorAssertionRequired' | 'actorForbidden' | 'apiKeyVersionRequired' | 'adminOperationNotPermitted' | 'failedToCreateMemo' | 'invalidAddressForChain' | 'invalidAddress' | 'riskyAddress' | 'noRoutesToProcess' | 'sellAssetAmountTooSmall' | 'sellAssetAmountTooLarge' | 'estimatedTimeTooLong' | 'missingPrivateKey' | 'noMemoPriceProtection' | 'memoAffiliateDropped' | 'thorchainCreditMarkerDoesNotFit' | 'nodeMethodNotFound' | 'nodeRpcNotFound' | 'thirdPartyProviderNotFound' | 'quoteUnavailable' | 'targetInstructionNotFound' | 'referrerExist' | 'referrerNotFound' | 'invalidReferrer' | 'quoteLogicError' | 'missingDecimal' | 'noGasInfoInDB' | 'quoteError' | 'valueOverflow' | 'missingChainflipMeta' | 'contractAndMethodRequired' | 'tokenImageError' | 'fileNotFound' | 'fileFormatError' | 'ipError' | 'failedToSaveLedgerSwap' | 'missingValue' | 'missingDBQueryParam' | 'unableEstimateTxTime' | 'affiliateStatsMissingDate' | 'affiliateStatsMissingNextFilter' | 'affiliateStatsNoActions' | 'unsupportedNotificationEvent' | 'unsupportedNotificationChannel' | 'invalidWebhookUrl' | 'webhookDeliveryFailed' | 'serverStateNotFound' | 'apiRequestFailed' | 'apiRateLimit' | 'invalidActionStep' | 'providerIsRequired' | 'rateLimitExceeded' | 'depositChannelNotFound' | 'auditLogInsertFailed' | 'affiliateNameHistoryInsertFailed' | 'invalidRouteId' | 'invalidQuoteId' | 'invalidRoute' | 'destinationTrustlineRequired' | 'stellarHorizonUnavailable' | 'quoteExpired' | 'swapQuoteNotFound' | 'swapRouteNotFound' | 'swapTransactionFailed' | 'swapChainflipMetaMissing' | 'swapChainflipChannelFailed' | 'swapTransferTxFailed' | 'chainflipVaultSwapNotSupported' | 'chainflipVaultSwapEncodingFailed' | 'chainflipVaultSwapInvalidChain' | 'chainflipVaultSwapBitcoinCCMNotSupported' | 'chainflipVaultSwapTransactionBuildFailed' | 'zcashInvalidAddress' | 'zcashInsufficientUTXOs' | 'zcashUTXOSelectionFailed' | 'zcashTransactionBuildFailed' | 'zcashShieldedRefundMissing' | 'zcashMemoTooLong' | 'litecoinMwebAddressUnsupported' | 'zcashUnifiedAddressUnsupported' | 'zcashUnifiedReceiverUnsupported' | 'zcashShieldedMemoUnavailable' | 'zcashTransactionFormatRetired' | 'zcashNetworkUpgradeImminent' | 'invalidTokenProgram' | 'solanaOutputBelowRentExemptMinimum' | 'solanaTokenProgramUnavailable' | 'invalidRequest' | 'pubsubEventNotRegistered' | 'pubsubTopicNotFound' | 'pubsubEnvelopeParsingError' | 'invalidSpender' | 'outputAmountDeviationTooHigh' | 'inputAmountDeviationTooHigh' | 'outputBelowPublishedFloor' | 'swapSizeExceeded' | 'v2EndpointNotAllowed' | 'externalServiceFailed' | 'tenantEncryptKeyNotFound' | 'tenantKeyPairEncryptionError' | 'slip24AmountOverflow' | 'slip24InvalidSignature' | 'slip24DigestComputationFailed' | 'slip24RefundUnverifiable' | 'invalidTxHashFormat' | 'affiliateNotFound' | 'affiliateQuickSetupRunNotFound' | 'affiliateQuickSetupRunInProgress' | 'affiliateQuickSetupRunInsertFailed' | 'affiliatePayoutChangeNotFound' | 'affiliatePayoutChangeNotPending' | 'affiliateConfigInvalid' | 'nearAffiliateProviderAssetNotFound' | 'nearAffiliateDepositAddressFailed' | 'nearAffiliateDepositAddressUnknown' | 'nearAffiliateNameMismatch' | 'nearAffiliateDepositAddressClaimed' | 'nearAffiliateSaveFailed' | 'nearAffiliateNotRegistered' | 'flashnetAffiliateRegistrationFailed' | 'flashnetAffiliateClaimFailed' | 'flashnetAffiliateNotFound' | 'pactswapAffiliateRegistrationFailed' | 'pactswapAffiliateNotFound' | 'limitOrderUnsupportedChain' | 'limitOrderQuoteNotFound' | 'limitOrderRouteNotFound' | 'limitOrderNotFound' | 'limitOrderInvalidState' | 'limitOrderInvalidCursor' | 'limitOrderBuildFailed' | 'limitOrderSubmissionFailed' | 'limitOrderCancelFailed' | 'limitOrderCancelSignatureInvalid' | 'limitOrderExpirationOutOfBounds' | 'limitOrderUnsupportedFillFlags' | 'limitOrderAmountAmbiguous' | 'limitOrderChainMismatch' | 'limitOrderUnsupportedPair' | 'limitOrderProviderUnsupported' | 'limitOrderActionUnavailable' | 'limitOrderProviderError' | 'limitOrderMakerBlacklisted' | 'limitOrderInsufficientAllowance' | 'limitOrderMaxOrdersExceeded' | 'limitOrderRejected' | 'tokenAdmissionEvaluationFailed' | 'tokenAdmissionAnalysisSaveFailed' | 'tokenAdmissionVerdictWriteFailed' | 'tokenAdmissionRecordFailed' | 'tokenAdmissionSpendUnreadable' | 'rawImportFetchFailed' | 'rawImportOpenSetFailed' | 'rawImportLookupFailed' | 'rawImportLookupAmbiguous' | 'rawImportMapFailed' | 'rawImportPublishFailed' | 'rawImportChangeStoreFailed' | 'rawImportProviderUnsupported' | 'rawImportProgressFailed' | 'rawImportInvalidCursor' | 'rawImportThrottled' | 'feeFixtureRunFailed' | 'candidateTokenNotFound' | 'candidateTokenIdentifierUnavailable' | 'candidateTokenInvalidTransition' | 'candidateTokenReviewNotAcknowledged' | 'candidateTokenExtensionUnavailable' | 'swapkitTokenNotFound' | 'swapkitTokenAlreadyExists' | 'swapkitTokenDecimalsMismatch' | 'swapkitTokenImplausibleDecimals' | 'swapkitTokenDenylisted' | 'swapkitTokenFieldNotEdited' | 'swapkitTokenAlreadyBlocked' | 'swapkitTokenAlreadyRoutable' | 'swapkitTokenNotBlocked' | 'swapkitTokenNotBlockable' | 'tokenImportNotFound' | 'tokenImportInvalidState' | 'tokenImportUploadMissing' | 'tokenImportCommitInProgress' | 'tokenImportDisabled' | 'swapkitTokenDiscoveryFailed' | 'swapkitTokenDataDiscarded' | 'swapkitTokenAdmissionDecimalsMismatch';
+        errorCode?: 'noRpcFallbacks' | 'requestTimeout' | 'invalidApiVersion' | 'isSanctionedAddress' | 'unknownError' | 'collectorEgressForbidden' | 'collectorUpstreamHttpError' | 'collectorUpstreamTransient' | 'collectorRetriesExhausted' | 'collectorUnreachable' | 'mergeScriptResultMissing' | 'mergeTargetFailed' | 'internalServerError' | 'upstreamDependencyFailed' | 'chainflipSwapNotFound' | 'test_error' | 'blockHeaderNotFound' | 'blockHashNotFoundAtHeight' | 'blackListAsset' | 'txHashMissing' | 'invalidAsset' | 'assetDecimalsUnknown' | 'currentBlockHeaderNotFound' | 'failedToRetrieveBalance' | 'failedToRetrieveBlock' | 'failedToRetrieveFees' | 'notImplementedBCH' | 'notImplementedDoge' | 'noPoolsFound' | 'noVaultsFound' | 'noTxFound' | 'multipleCosmosMessages' | 'heightOrHashNotProvided' | 'priceTooVolatile' | 'unknownDenom' | 'invalidBlockHeight' | 'timestampExtrinsicNoArgumentsForBlock' | 'timestampExtrinsicNoTimestampForBlock' | 'noTimestampExtrinsicForHash' | 'timestampExtrinsicNoArgumentsForHash' | 'txMemoUndefined' | 'txMemoIncorrect' | 'txTypeNotFound' | 'txNoMessage' | 'broadcastChainNotSupported' | 'broadcastRejected' | 'broadcastFailed' | 'txNotFound' | 'txReceiptNotFound' | 'txParsingError' | 'txLogsParsingError' | 'txFailed' | 'jobDataParsingError' | 'dataformRunFailed' | 'dataformAssertionFailed' | 'blockNotFound' | 'balanceNotFound' | 'blockbookCallFailed' | 'previousTxEntryInvalid' | 'configError' | 'unsafeTestDatabase' | 'synthSwapDisallowed' | 'noQuoteResponse' | 'invalidProviderResponse' | 'noPoolAssetsFound' | 'noThorchainPools' | 'noMayachainPools' | 'noThorchainNetworkInfo' | 'invalidAffiliateFee' | 'invalidBuyAssetAddress' | 'invalidSellAssetAddress' | 'invalidSourceAddress' | 'invalidSourceAddressList' | 'invalidRefundAddress' | 'invalidDestinationAddress' | 'invalidParam' | 'xrpAddressRequiresTag' | 'invalidChainId' | 'invalidChain' | 'unsupportedChainId' | 'unsupportedEVMChainId' | 'unsupportedMethod' | 'unsupportedProvider' | 'refundAddressUnsupportedByRoute' | 'refundAddressTooLongForSellChain' | 'unsupportedProgram' | 'unsupportedEvent' | 'invalidParamsForMethod' | 'noWhitelistTokens' | 'failedFetchGasPrice' | 'chainflipBrokerApiUnavailable' | 'failedToBuildVaultSwapTransaction' | 'failedToOpenBtcPrivateChannel' | 'failedToCloseBtcPrivateChannel' | 'affiliateNotRegistered' | 'failedToCreateDepositChannel' | 'failedToRegisterAccount' | 'failedToRegisterAffiliate' | 'failedToWithdrawAffiliate' | 'failedToDeregisterAffiliate' | 'affiliateHasUnclaimedBalance' | 'affiliateRecentlyActive' | 'chainflipRecoveryAccountNotConfigured' | 'chainflipRecoveryAccountInvalid' | 'chainflipRecoveryAccountConfirmationMismatch' | 'chainflipRecoveryAccountAlreadyLinked' | 'chainflipRecoveryAccountNotLiquidityProvider' | 'failedToLinkRecoveryAccount' | 'noProviderDetailsFound' | 'noTokenListsFound' | 'catalogueRegistryFlagsUnavailable' | 'tokenNotFound' | 'tokenPriceNotFound' | 'tokenPriceUnavailable' | 'tokenPriceFailedToUpdate' | 'legsArrayIsEmpty' | 'failedToFetchQuoteForLeg' | 'noBlockHeaderFound' | 'failedToSimulateSwap' | 'swapHalted' | 'memoTooLongForSourceChain' | 'addressScreeningFailed' | 'missingScreeningConfig' | 'insufficientLiquidity' | 'noSaversFound' | 'noInbounDataFound' | 'noInboundAddressesFound' | 'noTargetAddress' | 'noInboundAddressFoundForChain' | 'noLastBlocksFound' | 'noVersionFound' | 'noConstantsFound' | 'noMimirsFound' | 'noRoutesFound' | 'geoRestrictedToken' | 'quoteNotFound' | 'providerResponseFormError' | 'ledgerWrongPayload' | 'failedToFetchTx' | 'failedBuildTransactionDetails' | 'failedToCreateRouteMetadata' | 'txBuildingTimeout' | 'noLegsForRoute' | 'insufficientBalance' | 'utxoSelectionRefused' | 'utxoFeeHeadroomInsufficient' | 'utxoBalanceBelowAmount' | 'insufficientAllowance' | 'insufficientGas' | 'unableToBuildTransaction' | 'unableToDecodeTransaction' | 'noRouterAddressFound' | 'noAggregatorAddressFound' | 'noContractInstanceFound' | 'noContractAddressFound' | 'invalidAffiliate' | 'invalidAffiliateName' | 'thornameNotFound' | 'thornameAffiliate' | 'No provider found' | 'providerStatusesUnavailable' | 'providerAssetNotFound' | 'No Record found' | 'Slippage too low' | 'tradingHalted' | 'mayanameNotFound' | 'noWrappedGasAsset' | 'aggregatorAddressNotFound' | 'routerAddressNotFound' | 'dummyAddressNotFound' | 'trackerError' | 'providerUnavailable' | 'thorchainPoolUnavailable' | 'noTradingPairs' | 'missingState' | 'ledgerSwapNotFound' | 'ledgerSwapNotReadyForTracking' | 'ledgerInvalidParsingMode' | 'ledgerWebhookNotifyFailed' | 'errorEstimatingGas' | 'apiKeyInvalid' | 'apiKeyFailedToUpdate' | 'apiKeyUpdateConflict' | 'apiKeySignatureExists' | 'apiKeyWebhookSignatureExists' | 'apiKeySignatureKeyTypeMismatch' | 'apiKeyExpired' | 'unauthorized' | 'actorAssertionInvalid' | 'actorAssertionRequired' | 'actorForbidden' | 'evmAffiliateManagedBySwapKit' | 'apiKeyVersionRequired' | 'adminOperationNotPermitted' | 'failedToCreateMemo' | 'invalidAddressForChain' | 'invalidAddress' | 'riskyAddress' | 'noRoutesToProcess' | 'sellAssetAmountTooSmall' | 'sellAssetAmountTooLarge' | 'estimatedTimeTooLong' | 'missingPrivateKey' | 'noMemoPriceProtection' | 'memoAffiliateDropped' | 'thorchainCreditMarkerDoesNotFit' | 'nodeMethodNotFound' | 'nodeRpcNotFound' | 'thirdPartyProviderNotFound' | 'quoteUnavailable' | 'targetInstructionNotFound' | 'referrerExist' | 'referrerNotFound' | 'invalidReferrer' | 'quoteLogicError' | 'missingDecimal' | 'noGasInfoInDB' | 'quoteError' | 'valueOverflow' | 'missingChainflipMeta' | 'contractAndMethodRequired' | 'tokenImageError' | 'fileNotFound' | 'fileFormatError' | 'ipError' | 'failedToSaveLedgerSwap' | 'missingValue' | 'missingDBQueryParam' | 'unableEstimateTxTime' | 'affiliateStatsMissingDate' | 'affiliateStatsMissingNextFilter' | 'affiliateStatsNoActions' | 'unsupportedNotificationEvent' | 'unsupportedNotificationChannel' | 'invalidWebhookUrl' | 'webhookDeliveryFailed' | 'serverStateNotFound' | 'apiRequestFailed' | 'apiRateLimit' | 'invalidActionStep' | 'providerIsRequired' | 'rateLimitExceeded' | 'depositChannelNotFound' | 'swapIdMismatch' | 'auditLogInsertFailed' | 'affiliateNameHistoryInsertFailed' | 'invalidRouteId' | 'invalidQuoteId' | 'invalidRoute' | 'destinationTrustlineRequired' | 'stellarHorizonUnavailable' | 'quoteExpired' | 'swapQuoteNotFound' | 'swapRouteNotFound' | 'swapTransactionFailed' | 'swapChainflipMetaMissing' | 'swapChainflipChannelFailed' | 'swapTransferTxFailed' | 'chainflipVaultSwapNotSupported' | 'chainflipVaultSwapEncodingFailed' | 'chainflipVaultSwapInvalidChain' | 'chainflipVaultSwapBitcoinCCMNotSupported' | 'chainflipVaultSwapTransactionBuildFailed' | 'zcashInvalidAddress' | 'zcashInsufficientUTXOs' | 'zcashUTXOSelectionFailed' | 'zcashTransactionBuildFailed' | 'zcashShieldedRefundMissing' | 'zcashMemoTooLong' | 'litecoinMwebAddressUnsupported' | 'zcashUnifiedAddressUnsupported' | 'zcashUnifiedReceiverUnsupported' | 'zcashShieldedMemoUnavailable' | 'zcashTransactionFormatRetired' | 'zcashNetworkUpgradeImminent' | 'invalidTokenProgram' | 'solanaOutputBelowRentExemptMinimum' | 'solanaTokenProgramUnavailable' | 'solanaPayoutAddressNotWallet' | 'solanaPayoutAddressCheckFailed' | 'invalidRequest' | 'pubsubEventNotRegistered' | 'pubsubTopicNotFound' | 'pubsubEnvelopeParsingError' | 'invalidSpender' | 'outputAmountDeviationTooHigh' | 'inputAmountDeviationTooHigh' | 'outputBelowPublishedFloor' | 'swapSizeExceeded' | 'v2EndpointNotAllowed' | 'externalServiceFailed' | 'tenantEncryptKeyNotFound' | 'tenantKeyPairEncryptionError' | 'slip24AmountOverflow' | 'slip24InvalidSignature' | 'slip24DigestComputationFailed' | 'slip24RefundUnverifiable' | 'invalidTxHashFormat' | 'affiliateNotFound' | 'affiliateQuickSetupRunNotFound' | 'affiliateQuickSetupRunInProgress' | 'affiliateQuickSetupRunInsertFailed' | 'affiliatePayoutChangeNotFound' | 'affiliatePayoutChangeNotPending' | 'affiliateConfigInvalid' | 'nearAffiliateProviderAssetNotFound' | 'nearAffiliateDepositAddressFailed' | 'nearAffiliateDepositAddressUnknown' | 'nearAffiliateNameMismatch' | 'nearAffiliateDepositAddressClaimed' | 'nearAffiliateSaveFailed' | 'nearAffiliateNotRegistered' | 'flashnetAffiliateRegistrationFailed' | 'flashnetAffiliateClaimFailed' | 'flashnetAffiliateNotFound' | 'pactswapAffiliateRegistrationFailed' | 'pactswapAffiliateNotFound' | 'limitOrderUnsupportedChain' | 'limitOrderQuoteNotFound' | 'limitOrderRouteNotFound' | 'limitOrderNotFound' | 'limitOrderInvalidState' | 'limitOrderInvalidCursor' | 'limitOrderBuildFailed' | 'limitOrderSubmissionFailed' | 'limitOrderCancelFailed' | 'limitOrderCancelSignatureInvalid' | 'limitOrderCancelTxInvalid' | 'limitOrderExpirationOutOfBounds' | 'limitOrderUnsupportedFillFlags' | 'limitOrderAmountAmbiguous' | 'limitOrderChainMismatch' | 'limitOrderUnsupportedPair' | 'limitOrderProviderUnsupported' | 'limitOrderActionUnavailable' | 'limitOrderProviderError' | 'limitOrderMakerBlacklisted' | 'limitOrderInsufficientAllowance' | 'limitOrderMaxOrdersExceeded' | 'limitOrderRejected' | 'tokenAdmissionEvaluationFailed' | 'tokenAdmissionAnalysisSaveFailed' | 'tokenAdmissionVerdictWriteFailed' | 'tokenAdmissionRecordFailed' | 'tokenAdmissionSpendUnreadable' | 'rawImportFetchFailed' | 'rawImportOpenSetFailed' | 'rawImportLookupFailed' | 'rawImportLookupAmbiguous' | 'rawImportMapFailed' | 'rawImportPublishFailed' | 'rawImportChangeStoreFailed' | 'rawImportProviderUnsupported' | 'rawImportProgressFailed' | 'rawImportInvalidCursor' | 'rawImportThrottled' | 'rawImportCoverageExhausted' | 'feeFixtureRunFailed' | 'candidateTokenNotFound' | 'candidateTokenIdentifierUnavailable' | 'candidateTokenInvalidTransition' | 'candidateTokenReviewNotAcknowledged' | 'candidateTokenExtensionUnavailable' | 'swapkitTokenNotFound' | 'swapkitTokenAlreadyExists' | 'swapkitTokenDecimalsMismatch' | 'swapkitTokenImplausibleDecimals' | 'swapkitTokenDenylisted' | 'swapkitTokenFieldNotEdited' | 'swapkitTokenAlreadyBlocked' | 'swapkitTokenAlreadyRoutable' | 'swapkitTokenNotBlocked' | 'swapkitTokenNotBlockable' | 'tokenImportNotFound' | 'tokenImportInvalidState' | 'tokenImportUploadMissing' | 'tokenImportCommitInProgress' | 'tokenImportDisabled' | 'swapkitTokenDiscoveryFailed' | 'swapkitTokenDataDiscarded' | 'swapkitTokenAdmissionDecimalsMismatch';
         message?: string;
         /**
          * Provider minimum sell amount (human units), when the provider reported one
@@ -1390,7 +1398,7 @@ export type ExecuteSwapResponse = {
      */
     expectedBuyAmountMaxSlippage?: string;
     fees: Array<{
-        type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+        type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
         amount: string;
         amountBps?: number;
         asset: string;
@@ -1467,7 +1475,7 @@ export type ExecuteSwapResponse = {
          */
         expectedBuyAmountMaxSlippage?: string;
         fees: Array<{
-            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+            type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
             amount: string;
             amountBps?: number;
             asset: string;
@@ -2250,7 +2258,7 @@ export type TrackTransactionResponses = {
         block: number;
         type: 'approve' | 'claim' | 'deposit' | 'lending' | 'lp_action' | 'native_contract_call' | 'native_send' | 'stake' | 'unstake' | 'streaming_swap' | 'swap' | 'thorname_action' | 'token_contract_call' | 'token_transfer' | 'unknown' | 'donate';
         status: 'unknown' | 'not_started' | 'pending' | 'swapping' | 'completed' | 'refunded' | 'failed';
-        trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error';
+        trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error' | 'expect_to_be_swapped';
         fromAsset: string;
         fromAmount: string;
         fromAddress: string;
@@ -2348,7 +2356,7 @@ export type TrackTransactionResponses = {
             providerExplorerUrl?: string;
             affiliate?: string;
             fees?: Array<{
-                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                 amount: string;
                 amountBps?: number;
                 asset: string;
@@ -2376,7 +2384,7 @@ export type TrackTransactionResponses = {
             refundReason?: string;
             manualRefund?: boolean;
             /**
-             * True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
+             * True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
              */
             privacyMode?: boolean;
             redacted?: boolean;
@@ -2400,7 +2408,7 @@ export type TrackTransactionResponses = {
             block: number;
             type: 'approve' | 'claim' | 'deposit' | 'lending' | 'lp_action' | 'native_contract_call' | 'native_send' | 'stake' | 'unstake' | 'streaming_swap' | 'swap' | 'thorname_action' | 'token_contract_call' | 'token_transfer' | 'unknown' | 'donate';
             status: 'unknown' | 'not_started' | 'pending' | 'swapping' | 'completed' | 'refunded' | 'failed';
-            trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error';
+            trackingStatus?: 'not_started' | 'starting' | 'broadcasted' | 'mempool' | 'inbound' | 'outbound' | 'swapping' | 'completed' | 'refunded' | 'partially_refunded' | 'dropped' | 'reverted' | 'replaced' | 'retries_exceeded' | 'parsing_error' | 'expect_to_be_swapped';
             fromAsset: string;
             fromAmount: string;
             fromAddress: string;
@@ -2498,7 +2506,7 @@ export type TrackTransactionResponses = {
                 providerExplorerUrl?: string;
                 affiliate?: string;
                 fees?: Array<{
-                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority';
+                    type: 'liquidity' | 'network' | 'inbound' | 'outbound' | 'affiliate' | 'service' | 'tax' | 'priority' | 'approval';
                     amount: string;
                     amountBps?: number;
                     asset: string;
@@ -2526,7 +2534,7 @@ export type TrackTransactionResponses = {
                 refundReason?: string;
                 manualRefund?: boolean;
                 /**
-                 * True when the provider executed the swap in privacy mode (e.g. NEAR Confidential Intents). Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
+                 * True for a confidential swap: one the provider executed in privacy mode (e.g. NEAR Confidential Intents), or one with a shielded Zcash sender, recipient or deposit address, or with a fully shielded Zcash deposit. Consumers displaying the transaction publicly should redact destination details. Omitted otherwise
                  */
                 privacyMode?: boolean;
                 redacted?: boolean;
@@ -2557,7 +2565,7 @@ export type GetGasPricesData = {
         /**
          * Chain id, if omitted return gas for all chains with gas support
          */
-        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
+        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'quantus' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
         /**
          * Time frame to get gas history
          */
@@ -2582,7 +2590,7 @@ export type GetGasHistoryData = {
         /**
          * Chain id, if omitted return gas for all chains with gas support
          */
-        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
+        chainId?: '1' | '10' | '56' | '100' | '137' | '143' | '196' | '999' | '4663' | '5042' | '8453' | '36900' | '42161' | '43114' | '80094' | '728126428' | 'aleo' | 'bitcoin' | 'bitcoincash' | 'cardano' | 'cosmoshub-4' | 'dash' | 'dogecoin' | 'kaiyo-1' | 'litecoin' | 'mayachain-mainnet-v1' | 'near' | 'pearl' | 'quantus' | 'solana' | '0x534e5f4d41494e' | 'stellar' | 'sui' | 'ripple' | 'thorchain-1' | 'ton' | 'zcash';
         /**
          * Time frame to get gas history
          */
