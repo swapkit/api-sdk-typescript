@@ -9472,6 +9472,7 @@
                     "tenantKeyPairEncryptionError",
                     "slip24AmountOverflow",
                     "slip24InvalidSignature",
+                    "txSignatureInvalid",
                     "slip24DigestComputationFailed",
                     "slip24RefundUnverifiable",
                     "invalidTxHashFormat",
@@ -11178,7 +11179,48 @@
               },
               "signedTxString": {
                 "type": "string",
-                "description": "Exact byte string that was SHA-256 hashed and ES256-signed (RFC 8785 canonical JSON for object txs, or the raw serialized tx for string txs). Verify `signature` over these literal bytes — no re-serialization needed."
+                "description": "Exact byte string that was hashed (with `signatureInfo.digestAlg`) and signed (RFC 8785 canonical JSON for object txs, or the raw serialized tx for string txs). Verify `signature` over these literal bytes — no re-serialization needed."
+              },
+              "signatureInfo": {
+                "type": "object",
+                "properties": {
+                  "alg": {
+                    "type": "string",
+                    "enum": [
+                      "ES256",
+                      "ES384",
+                      "ML-DSA-65"
+                    ],
+                    "description": "JWS algorithm. The protected header is exactly `{\"alg\":\"<alg>\"}`."
+                  },
+                  "keyId": {
+                    "type": "string",
+                    "description": "First 16 hex chars of SHA-256 over the public key's SPKI DER encoding."
+                  },
+                  "digestAlg": {
+                    "type": "string",
+                    "enum": [
+                      "SHA-256",
+                      "SHA-384"
+                    ],
+                    "description": "Hash of `signedTxString`; its lowercase hex digest is the JWS payload."
+                  },
+                  "format": {
+                    "type": "string",
+                    "description": "`signedTx` is the base64url JWS payload and `signature` the base64url JWS signature (RFC 7515 §7.2.2).",
+                    "enum": [
+                      "JWS_FLATTENED"
+                    ]
+                  }
+                },
+                "required": [
+                  "alg",
+                  "keyId",
+                  "digestAlg",
+                  "format"
+                ],
+                "additionalProperties": false,
+                "description": "How `signedTx` / `signature` were produced. Present whenever `signature` is."
               },
               "slip24": {
                 "type": "object",
