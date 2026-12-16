@@ -724,6 +724,10 @@
                     "hash": {
                       "type": "string"
                     },
+                    "userOp": {
+                      "type": "string",
+                      "description": "ERC-4337 userOperation hash, when this is one user operation inside the bundle transaction `hash`. Set for `/track` calls made with `userOp`."
+                    },
                     "block": {
                       "type": "number"
                     },
@@ -1370,6 +1374,10 @@
                           },
                           "hash": {
                             "type": "string"
+                          },
+                          "userOp": {
+                            "type": "string",
+                            "description": "ERC-4337 userOperation hash, when this is one user operation inside the bundle transaction `hash`. Set for `/track` calls made with `userOp`."
                           },
                           "block": {
                             "type": "number"
@@ -4959,6 +4967,10 @@
             "type": "string",
             "description": "Share-link token (`t` on a track.swapkit.dev link) issued to the API key that opened a confidential swap. A valid token unlocks the full response for any API key; without it, confidential swaps are redacted unless the caller opened the deposit channel."
           },
+          "userOp": {
+            "type": "string",
+            "description": "ERC-4337 userOperation hash, for swaps sent from a smart-contract (account abstraction) wallet. Requires an EVM `chainId`; sent without `hash`, only on chains whose bundler we can query (Ethereum, Arbitrum, Avalanche, Base, Berachain, BSC, Optimism, Polygon, Robinhood). Tracks that one operation even when its bundle carries other users' operations. With `hash` (the bundle transaction), the operation must be in that bundle, or the request is rejected. Without it, the bundle is looked up from the userOp hash; until it is mined the request is accepted (202) under the userOp hash. The response's `hash` is the bundle transaction once known, with `userOp` next to it."
+          },
           "routeId": {
             "type": "string",
             "description": "routeId of the /v3/quote route this transaction executed. Pass it on /track calls until the response contains a parsed transaction, to enable realized-slippage reporting on completion. Best-effort: quote data expires ~5 minutes after quoting and is region-local, so the first call should come right after broadcast."
@@ -5030,6 +5042,10 @@
           },
           "hash": {
             "type": "string"
+          },
+          "userOp": {
+            "type": "string",
+            "description": "ERC-4337 userOperation hash, when this is one user operation inside the bundle transaction `hash`. Set for `/track` calls made with `userOp`."
           },
           "block": {
             "type": "number"
@@ -5677,6 +5693,10 @@
                 },
                 "hash": {
                   "type": "string"
+                },
+                "userOp": {
+                  "type": "string",
+                  "description": "ERC-4337 userOperation hash, when this is one user operation inside the bundle transaction `hash`. Set for `/track` calls made with `userOp`."
                 },
                 "block": {
                   "type": "number"
@@ -6428,6 +6448,10 @@
               "hash": {
                 "type": "string"
               },
+              "userOp": {
+                "type": "string",
+                "description": "ERC-4337 userOperation hash, when this is one user operation inside the bundle transaction `hash`. Set for `/track` calls made with `userOp`."
+              },
               "block": {
                 "type": "number"
               },
@@ -7074,6 +7098,10 @@
                     },
                     "hash": {
                       "type": "string"
+                    },
+                    "userOp": {
+                      "type": "string",
+                      "description": "ERC-4337 userOperation hash, when this is one user operation inside the bundle transaction `hash`. Set for `/track` calls made with `userOp`."
                     },
                     "block": {
                       "type": "number"
@@ -9359,6 +9387,7 @@
                     "thirdPartyProviderNotFound",
                     "quoteUnavailable",
                     "targetInstructionNotFound",
+                    "userOpHashMismatch",
                     "referrerExist",
                     "referrerNotFound",
                     "invalidReferrer",
@@ -9443,6 +9472,7 @@
                     "tenantKeyPairEncryptionError",
                     "slip24AmountOverflow",
                     "slip24InvalidSignature",
+                    "txSignatureInvalid",
                     "slip24DigestComputationFailed",
                     "slip24RefundUnverifiable",
                     "invalidTxHashFormat",
@@ -11149,7 +11179,48 @@
               },
               "signedTxString": {
                 "type": "string",
-                "description": "Exact byte string that was SHA-256 hashed and ES256-signed (RFC 8785 canonical JSON for object txs, or the raw serialized tx for string txs). Verify `signature` over these literal bytes — no re-serialization needed."
+                "description": "Exact byte string that was hashed (with `signatureInfo.digestAlg`) and signed (RFC 8785 canonical JSON for object txs, or the raw serialized tx for string txs). Verify `signature` over these literal bytes — no re-serialization needed."
+              },
+              "signatureInfo": {
+                "type": "object",
+                "properties": {
+                  "alg": {
+                    "type": "string",
+                    "enum": [
+                      "ES256",
+                      "ES384",
+                      "ML-DSA-65"
+                    ],
+                    "description": "JWS algorithm. The protected header is exactly `{\"alg\":\"<alg>\"}`."
+                  },
+                  "keyId": {
+                    "type": "string",
+                    "description": "First 16 hex chars of SHA-256 over the public key's SPKI DER encoding."
+                  },
+                  "digestAlg": {
+                    "type": "string",
+                    "enum": [
+                      "SHA-256",
+                      "SHA-384"
+                    ],
+                    "description": "Hash of `signedTxString`; its lowercase hex digest is the JWS payload."
+                  },
+                  "format": {
+                    "type": "string",
+                    "description": "`signedTx` is the base64url JWS payload and `signature` the base64url JWS signature (RFC 7515 §7.2.2).",
+                    "enum": [
+                      "JWS_FLATTENED"
+                    ]
+                  }
+                },
+                "required": [
+                  "alg",
+                  "keyId",
+                  "digestAlg",
+                  "format"
+                ],
+                "additionalProperties": false,
+                "description": "How `signedTx` / `signature` were produced. Present whenever `signature` is."
               },
               "slip24": {
                 "type": "object",
