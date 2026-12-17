@@ -1022,7 +1022,7 @@ export type GetQuoteRequest = {
      */
     sellAsset: string;
     /**
-     * Asset to buy
+     * Asset to buy. Must differ from sellAsset, except for a private send: the same asset with usePrivacyMode set to true (see usePrivacyMode).
      */
     buyAsset: string;
     /**
@@ -1047,7 +1047,7 @@ export type GetQuoteRequest = {
      */
     cfBoost?: boolean;
     /**
-     * Set to true to request a privacy-preserving swap, where the trade details are not exposed publicly while the swap executes. Acts as a filter, not a hint: only routes on which EVERY provider supports a privacy mode are returned, since a single public leg would expose the trade. Today NEAR (Confidential Intents) is the only such provider, so routes touching any other provider are dropped and a pair with no privacy-capable route returns no routes at all.
+     * Set to true to request a privacy-preserving swap, where the trade details are not exposed publicly while the swap executes. Acts as a filter, not a hint: only routes on which EVERY provider supports a privacy mode are returned, since a single public leg would expose the trade. Today NEAR (Confidential Intents) is the only such provider, so routes touching any other provider are dropped and a pair with no privacy-capable route returns no routes at all. With usePrivacyMode, sellAsset and buyAsset may be the same asset: a private send, which delivers that asset to destinationAddress with no public on-chain link to the deposit. A private send is served by NEAR alone, must go to an address other than the sender, and is rejected (400) where it is not enabled.
      */
     usePrivacyMode?: boolean;
     referrer?: string;
