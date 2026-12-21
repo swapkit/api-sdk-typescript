@@ -1260,6 +1260,10 @@ export type GetQuoteResponse = {
             };
         }>;
         txHint?: 'simpleTransfer' | 'transferWithMemo' | 'contractCall';
+        /**
+         * False when the route's deposit must not be bundled with other deposits: it must be the only THORChain, MAYAChain or Harbor deposit in its on-chain transaction. Batching it with your own calls, such as the token approval, is fine. Bundling is not: an ERC-4337 bundler that packs several UserOperations into one transaction can put another deposit beside it, and a transaction holding two deposit memos is ignored, with no swap and no refund.
+         */
+        canBundle: boolean;
         meta: {
             assets?: Array<{
                 /**
@@ -1542,6 +1546,10 @@ export type ExecuteSwapResponse = {
         };
     }>;
     txHint?: 'simpleTransfer' | 'transferWithMemo' | 'contractCall';
+    /**
+     * False when the route's deposit must not be bundled with other deposits: it must be the only THORChain, MAYAChain or Harbor deposit in its on-chain transaction. Batching it with your own calls, such as the token approval, is fine. Bundling is not: an ERC-4337 bundler that packs several UserOperations into one transaction can put another deposit beside it, and a transaction holding two deposit memos is ignored, with no swap and no refund.
+     */
+    canBundle: boolean;
     /**
      * Source address
      */
